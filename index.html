@@ -110,6 +110,12 @@ svg{display:block;pointer-events:none}
 .blank{z-index:2;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;background:#05070b;color:#7b869b;font-size:12.5px}
 .blank b{font-size:16px;color:#a5afc1}
 .stage.mini{display:none}
+/* 앱(APK)에서 홈 버튼을 눌러 작은 창이 됐을 때: 영상만 꽉 차게 */
+body.pip .hd,body.pip .right,body.pip .player,body.pip .lyrbox,body.pip #bFold,body.pip .toast,body.pip .mask,body.pip #dark,body.pip #selBar,body.pip #bg{display:none!important}
+body.pip .left{display:block!important;position:static!important;margin:0!important;padding:0!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible!important}
+body.pip .left::before{display:none!important}
+body.pip .stage{display:block!important;position:fixed!important;inset:0!important;width:100%!important;height:100%!important;border:0!important;border-radius:0!important;z-index:9999}
+body.pip .stage .ratio{padding-top:0!important;height:100%!important}
 /* 앨범 사진 색 배경 */
 #bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 #bg i{position:absolute;inset:-15%;background:center/cover no-repeat;filter:blur(48px) saturate(1.35) brightness(.62);opacity:0;transition:opacity 1.2s}
@@ -134,6 +140,8 @@ svg{display:block;pointer-events:none}
 .pinfo .ar{font-size:11.5px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pinfo .mini{width:32px;height:32px;border-radius:9px;color:var(--muted);display:flex;align-items:center;justify-content:center;flex:0 0 auto;border:1px solid var(--line)}
 .pinfo .mini.app{width:auto;height:36px;padding:0 8px;font-size:10.5px;font-weight:700;line-height:1.25;color:var(--pink);border-color:rgba(255,77,109,.4);text-align:center;display:block}
+.pinfo .side{display:flex;flex-direction:column;gap:5px;flex:0 0 auto}
+.pinfo .side .mini{width:34px;height:27px}
 .pinfo .mini:hover{background:var(--card2);color:var(--text)}
 
 .seekrow{display:flex;align-items:center;gap:9px;margin-bottom:3px}
@@ -221,10 +229,15 @@ body.ios .cv{flex:0 0 auto}
 .lyrhd button:hover{border-color:var(--line2);color:var(--text)}
 .lyrscroll{position:relative;flex:1 1 auto;overflow-y:auto;padding:12px 10px 40px;min-height:160px;-webkit-overflow-scrolling:touch}
 @media (min-width:1000px){.lyrscroll{min-height:0}}
-.ln{padding:6px 8px;border-radius:9px;font-size:14.5px;font-weight:600;color:rgba(var(--ink),.34);text-align:center;cursor:pointer;transition:color .2s,font-size .2s;word-break:keep-all}
+/* 줄 높이·굵기는 그대로 두고 현재 줄만 서서히 커짐(크기를 직접 바꾸면 위아래 줄이 툭툭 밀림) */
+.ln{position:relative;padding:9px 11%;font-size:15px;font-weight:700;line-height:1.4;color:rgba(var(--ink),.34);text-align:center;cursor:pointer;transition:color .65s ease,transform .65s cubic-bezier(.3,.1,.2,1);word-break:keep-all;overflow-wrap:anywhere}
 .ln:hover{color:rgba(var(--ink),.62)}
-.ln.cur{color:var(--strong);font-size:20px;font-weight:800;line-height:1.4}
-.ln.cur::after{content:"";display:block;width:22px;height:2px;border-radius:2px;background:var(--grad);margin:5px auto 0}
+.ln.cur{color:var(--strong);transform:scale(1.25)}
+#lyrScroll{overflow-x:hidden!important}
+
+.ln::after{content:"";position:absolute;left:50%;bottom:3px;width:18px;height:2px;margin-left:-9px;border-radius:2px;background:var(--grad);opacity:0;transform:scaleX(.2);transition:opacity .5s ease,transform .65s ease}
+.ln.cur::after{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.ln,.ln::after{transition:none}}
 .plain{white-space:pre-wrap;text-align:center;font-size:14.5px;line-height:2;color:rgba(var(--ink),.75);word-break:keep-all}
 
 /* ======================= 탭 / 목록 ======================= */
@@ -240,7 +253,8 @@ body.ios .cv{flex:0 0 auto}
   .tabs{margin:0;border:0;background:transparent;border-bottom:1px solid var(--line);border-radius:var(--r) var(--r) 0 0;padding:7px}
 }
 
-.row{display:flex;gap:10px;align-items:center;padding:7px;border-radius:12px;transition:background .13s}
+.row{position:relative;display:flex;gap:10px;align-items:center;padding:7px;border-radius:12px;transition:background .13s}
+.row+.row::before{content:"";position:absolute;left:7px;right:7px;top:0;height:1px;background:var(--line);pointer-events:none}
 .row:hover{background:var(--card2)}
 .row.on{background:linear-gradient(90deg,rgba(255,77,109,.18),rgba(255,138,61,.06))}
 .row .th{width:64px;height:42px;flex:0 0 auto;border-radius:8px;background:#000 center/cover no-repeat;position:relative;overflow:hidden;border:1px solid var(--line)}
@@ -337,7 +351,7 @@ body.ios #vol{display:none}
   body:not(.big) .pinfo{flex:1 1 auto;min-width:0;margin:0}
   body:not(.big) .pinfo .art{display:none}
   body:not(.big) .stage.mini+.player .pinfo .art{display:block;width:46px;height:46px}
-  body:not(.big) .pinfo .mini,body:not(.big) .seekrow,body:not(.big) .util,body:not(.big) .lyrbox,body:not(.big) .ctl>*{display:none}
+  body:not(.big) .pinfo .side,body:not(.big) .pinfo .mini,body:not(.big) .seekrow,body:not(.big) .util,body:not(.big) .lyrbox,body:not(.big) .ctl>*{display:none}
   body:not(.big) .ctl{flex:0 0 auto;margin:0;gap:2px}
   body:not(.big) .ctl #bPlay,body:not(.big) .ctl #bNext{display:flex;width:44px;height:44px;flex:0 0 auto}
   body:not(.big) .ctl #bPlay{box-shadow:none}
@@ -348,6 +362,7 @@ body.ios #vol{display:none}
   body.big .stage .ratio{padding-top:0;height:clamp(200px,29dvh,440px)}
   body.big .player{padding:11px 12px}
   body.big .pinfo .art{width:44px;height:44px}
+  body.big .pinfo .side .mini{width:42px;height:32px}
   body.big .ctl{margin:4px 0 2px;gap:0;justify-content:space-between}
   body.big .ctl .cb{flex:1 1 0;width:auto;max-width:54px;height:48px}
   body.big .ctl .play{flex:0 0 58px;width:58px;height:58px;max-width:none}
@@ -447,9 +462,14 @@ body.ios #vol{display:none}
             <div class="ar" id="pArtist">—</div>
           </div>
           <button class="mini app" id="bOff" title="화면을 끄고 듣는 방법 고르기">화면끄고<br>듣기</button>
-          <button class="mini" id="bMini" title="영상 숨기기/보이기">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg>
-          </button>
+          <div class="side">
+            <button class="mini" id="bMini" title="영상 숨기기/보이기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg>
+            </button>
+            <button class="mini" id="bAddNow" title="지금 듣는 곡을 재생목록에 담기" aria-label="지금 듣는 곡을 재생목록에 담기">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
         </div>
 
         <div class="seekrow">
@@ -761,6 +781,18 @@ function initHist(){
 }
 MQ.addEventListener?MQ.addEventListener('change',relayout):MQ.addListener(relayout);
 
+/* ---------------------- 앱(APK) 연결 ----------------------
+   window.MyTuneApp 은 MyTune 앱에서 열었을 때만 있음. 웹 브라우저에서는 아무 영향 없음 */
+const APP=window.MyTuneApp||null;
+let appPlay=false;
+function appState(on){if(APP&&on!==appPlay){appPlay=on;try{APP.state(on);}catch(e){}}}
+window.mtApp={
+  pip(on){document.body.classList.toggle('pip',!!on);fitVideo();setTimeout(fitVideo,300);},
+  cmd(c){if(c==='next')next(false);else if(c==='prev')prev();else toggle();},
+  hide(){try{player.pauseVideo();}catch(e){}},
+  show(){if(pReady&&S.qIndex>=0)try{player.playVideo();}catch(e){}}
+};
+
 /* ---------------------- 플레이어 ---------------------- */
 let player=null,pReady=false,pending=null,tick=null,seeking=false,sleepT=null;
 (function(){const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';t.async=true;document.head.appendChild(t);})();
@@ -792,6 +824,8 @@ function onReady(){
 }
 function setPlayIcon(on){$('#icPlay').style.display=on?'none':'';$('#icPause').style.display=on?'':'none';}
 function onState(e){
+  if(e.data===1||e.data===2)appState(e.data===1);
+  else if(e.data===0)setTimeout(()=>{try{if(player.getPlayerState()===0)appState(false);}catch(x){}},4000);
   if(e.data===YT.PlayerState.PLAYING){errRun=0;retried='';clearBad(loadedVid);setPlayIcon(true);startTick();grabMeta();addRecent();extendQueue();}
   else if(e.data===YT.PlayerState.ENDED){setPlayIcon(false);onEnd();}
   else setPlayIcon(false);
@@ -926,6 +960,7 @@ function setSleep(m){
 }
 let keepOn=false,wl=null,holdT=null,hintT=null;
 async function askWake(){
+  if(APP){try{APP.keepOn(true);wl={release(){try{APP.keepOn(false);}catch(e){}return Promise.resolve();}};return true;}catch(e){}}
   try{wl=await navigator.wakeLock.request('screen');return true;}catch(e){wl=null;return false;}
 }
 async function darkOn(){
@@ -1661,21 +1696,40 @@ function moveOff(d){
   save();L.idx=-2;L.us=0;showOff();
   try{syncLyr(player.getCurrentTime()||0);}catch(e){}
 }
+/* 가사를 현재 줄까지 천천히 미끄러지듯 이동. 손으로 움직이면 바로 멈춤 */
+let glideId=0;
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+function glide(box,to){
+  cancelAnimationFrame(glideId);
+  to=Math.max(0,Math.min(to,box.scrollHeight-box.clientHeight));
+  const from=box.scrollTop,d=to-from,us=L.us;
+  if(Math.abs(d)<1)return;
+  if(calm.matches){box.scrollTop=to;return;}
+  const ms=Math.min(1000,650+Math.abs(d)*.6);let t0=0;
+  const step=t=>{
+    if(L.us!==us)return;
+    if(!t0)t0=t;
+    const p=Math.min(1,(t-t0)/ms),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+    box.scrollTop=from+d*e;
+    if(p<1)glideId=requestAnimationFrame(step);
+  };
+  glideId=requestAnimationFrame(step);
+}
 function syncLyr(c){
   if(!L.syn.length)return;
   c+=lyrOff();
   const box=$('#lyrScroll'); if(!box.offsetParent)return;
   let i=-1;
-  for(let k=0;k<L.syn.length;k++){if(L.syn[k].t<=c+.15)i=k;else break;}
+  for(let k=0;k<L.syn.length;k++){if(L.syn[k].t<=c+.35)i=k;else break;}
   if(i===L.idx)return;
   L.idx=i;
   const ls=$$('#lyrScroll .ln');
-  ls.forEach(e=>e.classList.remove('cur'));
+  ls.forEach((e,k)=>{if(k!==i)e.classList.remove('cur');});
   if(i>=0&&ls[i]){
     ls[i].classList.add('cur');
     if(Date.now()-L.us>4000){
       const t=ls[i].offsetTop-box.clientHeight/2+ls[i].offsetHeight/2;
-      box.scrollTo({top:Math.max(0,t),behavior:'smooth'});
+      glide(box,t);
     }
   }
 }
@@ -1739,6 +1793,7 @@ function applyTheme(){
   const t=S.opt.theme||'dark',l=t==='light'||(t==='system'&&mqLight.matches);
   document.documentElement.setAttribute('data-theme',l?'light':'dark');
   $('meta[name=theme-color]').content=l?'#f4f6fa':'#0b0d12';
+  if(APP)try{APP.bar(l);}catch(e){}
   $$('#segTheme button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   try{localStorage.setItem('mytune_theme',t);}catch(e){}
 }
@@ -1760,17 +1815,21 @@ function showSnaps(){
 function saveFile(){
   const o=Object.assign({},S,{tabs:{},chart:null,lyrHas:{},qBase:null,lyrics:{}});
   Object.keys(S.lyrics).forEach(k=>{if(S.lyrics[k].manual)o.lyrics[k]=S.lyrics[k];});
-  const d=new Date(),b=new Blob([JSON.stringify(o)],{type:'application/json'}),a=document.createElement('a');
-  a.href=URL.createObjectURL(b);a.download='MyTune-백업-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'.json';
-  document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);
-  S.fileT=Date.now();S.fileN=listSig();save();
+  const d=new Date(),tx=JSON.stringify(o),nm='MyTune-백업-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'.json';
+  if(APP){let ok=false;try{ok=APP.save(nm,tx);}catch(e){}if(!ok){toast('파일로 저장하지 못했습니다.',3000);return false;}}
+  else{
+    const b=new Blob([tx],{type:'application/json'}),a=document.createElement('a');
+    a.href=URL.createObjectURL(b);a.download=nm;
+    document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);
+  }
+  S.fileT=Date.now();S.fileN=listSig();save();return true;
 }
 const listSig=()=>S.lists.map(l=>l.name+':'+l.items.map(x=>x.vid).join()).join('|');
 const canAutoFile=()=>matchMedia('(pointer:coarse)').matches&&!document.body.classList.contains('ios');
 function autoFile(){
   if(!S.opt.autoFile||!canAutoFile()||Date.now()-(S.fileT||0)<7*864e5)return;
   if(S.lists.reduce((k,l)=>k+l.items.length,0)<5||S.fileN===listSig())return;
-  saveFile();toast('폰 다운로드 폴더에 재생목록을 백업했습니다.',3000);
+  if(saveFile())toast('폰 다운로드 폴더에 재생목록을 백업했습니다.',3000);
 }
 function openSet(){
   showSnaps();$('#rowAF').style.display=canAutoFile()?'':'none';
@@ -1888,6 +1947,7 @@ function bind(){
   $('#bLike').onclick=toggleLike;
   if(window.ResizeObserver){const w=new Map(),ro=new ResizeObserver(a=>a.forEach(e=>{const k=Math.round(e.contentRect.width);if(w.get(e.target)!==k){w.set(e.target,k);fitMarq(e.target);}}));ro.observe($('#pTitle'));}
   $('#bNx').onclick=()=>next(false);
+  $('#bAddNow').onclick=()=>{const it=nowItem();if(it)openPick(null,[it]);else toast('먼저 곡을 재생해 주세요.');};
   $('.pinfo .tx').onclick=e=>{
     if(!MQ.matches&&!document.body.classList.contains('big'))return;      // 얇은 재생기에서는 펼치기만
     const it=nowItem();
@@ -1934,7 +1994,7 @@ function bind(){
     save();$('#mSet').classList.remove('on');toast('저장했습니다.');
     if(S.apiKey&&!lastRows.length)showChart();
   };
-  $('#bExport').onclick=()=>{saveFile();toast('다운로드 폴더에 저장했습니다.');};
+  $('#bExport').onclick=()=>{if(saveFile())toast('다운로드 폴더에 저장했습니다.');};
   $('#bkList').onclick=e=>{
     const b=e.target.closest('[data-b]');if(!b)return;const x=snaps()[+b.dataset.b];
     if(!x||!confirm('이 백업('+x.n+'곡)으로 재생목록을 되돌릴까요?\n지금 목록은 백업으로 남겨둡니다.'))return;
