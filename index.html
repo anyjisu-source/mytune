@@ -880,7 +880,7 @@ async function doSearch(q){
   if(!q){toast('검색어를 입력하세요.');return;}
   if(needKey())return;
   const seq=++srch.seq;
-  srch={q:q,tok:'',busy:true,seq:seq,head:'"'+q+'"'};lastRows=[];
+  srch={q:q,tok:'',busy:true,seq:seq,head:'"'+q+'"'};lastRows=[];renderQuick();
   $('#sres').innerHTML='<div class="ld"><span class="sp"></span>검색 중…</div>';
   goTab('search');$('#v-search').scrollTop=0;
   try{
@@ -917,23 +917,51 @@ function renderMore(err){
     srch.tok?'<button class="btn s" id="bMore">더 보기</button>':(srch.q?'검색 결과를 모두 불러왔습니다.':'');
   const b=$('#bMore');if(b)b.onclick=loadMore;
 }
-/* 인기곡: 하루 한 번만 받아 저장 (검색 횟수 차감 없음) */
+/* 인기곡: 유튜브 공식 주간 차트 'Top 100 Songs South Korea'. 하루 한 번만 받아 저장(검색 횟수 차감 없음) */
+const CHART_ID='PL4fGSI1pDJn6jXS_Tv_N9B8Z0HTRVJE0m';
+async function loadChart(){
+  const ids=[];let tok='';
+  try{
+    do{
+      const p={part:'contentDetails',playlistId:CHART_ID,maxResults:'50'};if(tok)p.pageToken=tok;
+      const j=await ytApi('playlistItems',p);
+      (j.items||[]).forEach(x=>{const v=x.contentDetails&&x.contentDetails.videoId;if(okVid(v)&&!ids.includes(v))ids.push(v);});
+      tok=j.nextPageToken||'';
+    }while(tok&&ids.length<100);
+  }catch(e){}
+  if(ids.length){
+    const by={};
+    for(let i=0;i<ids.length;i+=50)
+      ((await ytApi('videos',{part:'snippet,contentDetails,status',id:ids.slice(i,i+50).join(',')})).items||[]).forEach(v=>{by[v.id]=toRow(v,'');});
+    const rows=ids.map((v,i)=>by[v]&&Object.assign(by[v],{rk:i+1})).filter(x=>x&&x.ok);
+    if(rows.length)return{top:1,rows:rows};
+  }
+  // 차트를 못 받으면 유튜브 '지금 뜨는 음악'으로 대신함
+  let rows=[];tok='';
+  for(let n=0;n<4;n++){
+    const p={part:'snippet,contentDetails,status',chart:'mostPopular',videoCategoryId:'10',regionCode:'KR',maxResults:'50'};if(tok)p.pageToken=tok;
+    const j=await ytApi('videos',p);
+    rows=rows.concat((j.items||[]).map(v=>toRow(v,'')).filter(passes));tok=j.nextPageToken||'';
+    if(!tok||rows.length>=50)break;
+  }
+  return{top:0,rows:rows};
+}
 async function showChart(){
   if(needKey())return;
   const seq=++srch.seq;
-  srch={q:'',tok:'',busy:false,seq:seq,head:'지금 인기 있는 노래'};lastRows=[];
+  srch={q:'',tok:'',busy:false,seq:seq,head:'',chart:true};lastRows=[];renderQuick();
   goTab('search');$('#v-search').scrollTop=0;
   try{
-    if(!S.chart||S.chart.d!==dayKey()||!S.chart.rows.length||S.chart.rows[0].off===undefined){
-      $('#sres').innerHTML='<div class="ld"><span class="sp"></span>인기 음악 불러오는 중…</div>';
-      const j=await ytApi('videos',{part:'snippet,contentDetails,status',chart:'mostPopular',videoCategoryId:'10',regionCode:'KR',maxResults:'50'});
-      S.chart={d:dayKey(),rows:(j.items||[]).map(v=>toRow(v,''))};save();
+    if(!S.chart||S.chart.d!==dayKey()||S.chart.top===undefined||!S.chart.rows.length){
+      $('#sres').innerHTML='<div class="ld"><span class="sp"></span>인기곡 불러오는 중…</div>';
+      const c=await loadChart();c.d=dayKey();S.chart=c;save();
     }
     if(seq!==srch.seq)return;
-    lastRows=S.chart.rows.filter(passes);
-    if(!lastRows.length){boxMsg('인기 음악 없음','검색창에서 찾아보세요.');return;}
+    srch.head=S.chart.top?'이번 주 한국 인기곡':'지금 뜨는 음악';
+    lastRows=S.chart.rows.filter(x=>!(S.opt.noLong&&x.dur>600));
+    if(!lastRows.length){boxMsg('인기곡 없음','검색창에서 찾아보세요.');return;}
     renderSearch();queueLyrCheck(lastRows);makePlayer(lastRows[0].vid);
-  }catch(e){if(seq===srch.seq)boxMsg('인기 음악을 불러오지 못했습니다',e.message);}
+  }catch(e){if(seq===srch.seq)boxMsg('인기곡을 불러오지 못했습니다',e.message);}
 }
 /* 이 기기에서 자주 찾은 검색어 */
 function addHist(q){
@@ -943,10 +971,14 @@ function addHist(q){
   save();renderQuick();
 }
 function renderQuick(){
-  const mine=Object.keys(S.hist).sort((a,b)=>S.hist[b].n-S.hist[a].n||S.hist[b].t-S.hist[a].t).slice(0,8);
-  const chip=k=>'<button class="chip" data-k="'+esc(k)+'">'+esc(k)+'</button>';
-  $('#quick').innerHTML='<button class="chip on" data-c="chart">인기곡</button>'+mine.map(chip).join('')+
-    QUICK.filter(k=>!mine.includes(k)).map(chip).join('')+(mine.length?'<button class="chip" data-c="clear">기록 지우기</button>':'');
+  const mine=Object.keys(S.hist).filter(k=>!QUICK.includes(k)).sort((a,b)=>S.hist[b].n-S.hist[a].n||S.hist[b].t-S.hist[a].t).slice(0,8);
+  if(srch.q&&!QUICK.includes(srch.q)&&!mine.includes(srch.q))mine.unshift(srch.q);
+  const chip=k=>'<button class="chip'+(k===srch.q?' on':'')+'" data-k="'+esc(k)+'">'+esc(k)+'</button>';
+  const box=$('#quick');
+  box.innerHTML='<button class="chip'+(srch.chart?' on':'')+'" data-c="chart">인기곡</button>'+mine.map(chip).join('')+
+    QUICK.map(chip).join('')+(Object.keys(S.hist).length?'<button class="chip" data-c="clear">기록 지우기</button>':'');
+  const on=$('.chip.on',box);
+  if(on)box.scrollLeft=Math.max(0,on.offsetLeft-box.offsetLeft-(box.clientWidth-on.offsetWidth)/2);
 }
 function iso(s){if(!s)return 0;const m=s.match(/P(?:(\d+)D)?T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
   return m?((+m[1]||0)*86400+(+m[2]||0)*3600+(+m[3]||0)*60+(+m[4]||0)):0;}
@@ -958,7 +990,7 @@ function updBadge(v){const b=lyrState(v);$$('.lyc[data-ly="'+v+'"]').forEach(e=>
 function rowHtml(x,i){
   const c=S.queue[S.qIndex];
   return '<div class="row'+(c&&c.vid===x.vid?' on':'')+'" data-i="'+i+'" data-v="'+esc(x.vid)+'">'+
-    (srch.q?'':'<b class="rk'+(i<3?' top':'')+'">'+(i+1)+'</b>')+'<div class="th" style="background-image:url('+esc(x.thumb)+')">'+(x.dur?'<span class="d">'+fmt(x.dur)+'</span>':'')+'</div>'+
+    (srch.q?'':'<b class="rk'+((x.rk||i+1)<4?' top':'')+'">'+(x.rk||i+1)+'</b>')+'<div class="th" style="background-image:url('+esc(x.thumb)+')">'+(x.dur?'<span class="d">'+fmt(x.dur)+'</span>':'')+'</div>'+
     '<div class="mt"><div class="t1">'+esc(x.title)+'</div>'+
     '<div class="t2">'+(S.opt.lyrMark?lyrBadge(x.vid):'')+'<em>'+esc(x.artist)+'</em></div></div>'+
     '<div class="ac"><button data-a="add" title="재생목록에 담기">'+
@@ -1257,7 +1289,7 @@ function bind(){
   $('#bSearch').onclick=()=>doSearch($('#q').value);
   $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#q').blur();doSearch($('#q').value);}});
   $('#quick').addEventListener('click',e=>{const c=e.target.closest('[data-c]');
-    if(c){if(c.dataset.c==='chart')showChart();else{S.hist={};save();renderQuick();toast('검색 기록을 지웠습니다.');}return;}
+    if(c){if(c.dataset.c==='chart'){$('#q').value='';showChart();}else{S.hist={};save();renderQuick();toast('검색 기록을 지웠습니다.');}return;}
     const b=e.target.closest('[data-k]');if(!b)return;$('#q').value=b.dataset.k;doSearch(b.dataset.k);});
   $('#bSet').onclick=openSet;
   const bs=$('#bSetup');if(bs)bs.onclick=openSet;
