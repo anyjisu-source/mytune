@@ -199,6 +199,9 @@ input[type=range]::-moz-range-thumb{width:13px;height:13px;border:0;border-radiu
 
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 9px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
+/* 스크롤해도 버튼 줄은 위에 고정 */
+.view>.chips{position:sticky;top:-2px;z-index:5;margin:-2px -2px 4px;padding:6px 2px 9px;background:rgba(15,17,24,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+@media (min-width:1000px){.view>.chips{top:-6px;margin:-6px -10px 4px;padding:10px 10px 10px;background:rgba(20,23,31,.97);border-bottom:1px solid var(--line)}}
 .chip{flex:0 0 auto;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
 .chip:hover{border-color:var(--line2);color:var(--text)}
 .chip.on{background:var(--grad);border-color:transparent;color:#fff}
@@ -978,7 +981,7 @@ function renderQuick(){
   box.innerHTML='<button class="chip'+(srch.chart?' on':'')+'" data-c="chart">인기곡</button>'+mine.map(chip).join('')+
     QUICK.map(chip).join('')+(Object.keys(S.hist).length?'<button class="chip" data-c="clear">기록 지우기</button>':'');
   const on=$('.chip.on',box);
-  if(on)box.scrollLeft=Math.max(0,on.offsetLeft-box.offsetLeft-(box.clientWidth-on.offsetWidth)/2);
+  if(on){const a=on.getBoundingClientRect(),b=box.getBoundingClientRect();box.scrollLeft+=a.left-b.left-(b.width-a.width)/2;}
 }
 function iso(s){if(!s)return 0;const m=s.match(/P(?:(\d+)D)?T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
   return m?((+m[1]||0)*86400+(+m[2]||0)*3600+(+m[3]||0)*60+(+m[4]||0)):0;}
