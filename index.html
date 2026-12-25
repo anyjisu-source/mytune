@@ -93,6 +93,8 @@ svg{display:block;pointer-events:none}
 .ratio>*{position:absolute;inset:0;width:100%;height:100%}
 #ytwrap{z-index:1;opacity:0;transition:opacity .3s}
 #ytwrap iframe,#ytwrap #ytbox{position:absolute;inset:0;width:100%!important;height:100%!important;border:0}
+/* 저화질: 안쪽은 256x144로 만들고 보이는 크기만 키움 -> 유튜브 자동 화질이 낮은 단계를 고름 */
+#ytwrap.low iframe,#ytwrap.low #ytbox{inset:auto;left:0;top:0;width:256px!important;height:144px!important;transform-origin:0 0;transform:translate(var(--x,0),var(--y,0)) scale(var(--k,1))}
 .blank{z-index:2;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;background:#05070b;color:var(--dim);font-size:12.5px}
 .blank b{font-size:16px;color:var(--muted)}
 .stage.mini{display:none}
@@ -471,10 +473,12 @@ body.ios .util .g.vol{flex:0 0 auto;min-width:0}
     </ol></div>
   </div>
   <div class="swr"><div><div class="lb">음악 카테고리만</div><div class="ds">끄면 일반 영상도 검색</div></div><div class="sw on" id="swMusic"></div></div>
+  <div class="swr"><div><div class="lb">가수 공식 음원만</div><div class="ds">일반인이 올린 영상을 뺍니다</div></div><div class="sw on" id="swOff"></div></div>
   <div class="swr"><div><div class="lb">커버·노래방·AI 제외</div><div class="ds">원곡 위주로 걸러냅니다</div></div><div class="sw on" id="swCover"></div></div>
   <div class="swr"><div><div class="lb">긴 영상(10분↑) 제외</div><div class="ds">믹스·풀앨범 숨김</div></div><div class="sw" id="swLong"></div></div>
   <div class="swr"><div><div class="lb">가사 유무 표시</div><div class="ds">검색결과에 가사 O / X 표시</div></div><div class="sw on" id="swLyrMark"></div></div>
   <div class="swr"><div><div class="lb">가사 자동 검색</div><div class="ds">재생 시 자동으로 가사 검색</div></div><div class="sw on" id="swLyr"></div></div>
+  <div class="swr"><div><div class="lb">영상 저화질</div><div class="ds">데이터 절약. 음악만 들을 때 켜두세요</div></div><div class="sw on" id="swLow"></div></div>
   <div class="swr"><div><div class="lb">영상 숨기고 시작</div><div class="ds">소리만 듣기</div></div><div class="sw" id="swMini"></div></div>
   <div class="mrow">
     <button class="btn s" id="bExport">백업</button>
@@ -548,8 +552,8 @@ let tTimer=null;
 function toast(m,ms){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tTimer);tTimer=setTimeout(()=>e.classList.remove('on'),ms||1900);}
 
 /* ---------------------- 상태 ---------------------- */
-const DEF=()=>({v:3,apiKey:'',
-  opt:{musicOnly:true,noCover:true,noLong:false,lyrMark:true,autoLyrics:true,miniStart:false},
+const DEF=()=>({v:4,apiKey:'',
+  opt:{musicOnly:true,official:true,noCover:true,noLong:false,lyrMark:true,autoLyrics:true,miniStart:false,lowQ:true},
   lists:[{id:uid(),name:'내 음악',items:[]}],curList:null,
   queue:[],qIndex:-1,repeat:'none',shuffle:false,volume:100,rate:1,
   lyrics:{},lyrHas:{},hist:{},chart:null,searchCount:{d:'',n:0},last:null});
@@ -582,7 +586,9 @@ function normalize(o){
     Object.keys(n.lyrHas).forEach(k=>{if(n.lyrHas[k]===0)delete n.lyrHas[k];});
     Object.keys(n.lyrics).forEach(k=>{const d=n.lyrics[k];if(d&&d.synced&&!d.syn){d.syn=d.synced;delete d.synced;}});
   }
-  n.v=3;
+  // 이전 버전이 일시 오류까지 '재생불가'로 저장한 표시 초기화
+  if((o.v||1)<4)n.lists.map(l=>l.items).concat([n.queue]).forEach(a=>a.forEach(x=>{delete x.bad;}));
+  n.v=4;
   return n;
 }
 function load(){
@@ -614,10 +620,25 @@ MQ.addEventListener?MQ.addEventListener('change',relayout):MQ.addListener(relayo
 let player=null,pReady=false,pending=null,tick=null,seeking=false,abA=null,abB=null,sleepT=null;
 (function(){const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';t.async=true;document.head.appendChild(t);})();
 
-window.onYouTubeIframeAPIReady=function(){
+let apiOk=false,loadedVid='';
+/* 영상 없이 빈 플레이어를 만들면 유튜브가 오류를 내므로, 첫 곡이 정해진 뒤에 만든다 */
+function fitVideo(){
+  const w=$('#ytwrap'),W=w.clientWidth,H=w.clientHeight;
+  w.classList.toggle('low',!!S.opt.lowQ);
+  if(!W||!H)return;
+  const k=Math.min(W/256,H/144);
+  w.style.setProperty('--k',k);w.style.setProperty('--x',(W-256*k)/2+'px');w.style.setProperty('--y',(H-144*k)/2+'px');
+}
+function makePlayer(vid){
+  if(player||!apiOk||!okVid(vid))return;
   const v={controls:0,rel:0,modestbranding:1,iv_load_policy:3,disablekb:1,playsinline:1,fs:1};
   if(location.protocol==='http:'||location.protocol==='https:')v.origin=location.origin;
-  player=new YT.Player('ytbox',{playerVars:v,events:{onReady:onReady,onStateChange:onState,onError:onErr}});
+  player=new YT.Player('ytbox',{videoId:vid,playerVars:v,events:{onReady:onReady,onStateChange:onState,onError:onErr}});
+}
+window.onYouTubeIframeAPIReady=function(){
+  apiOk=true;
+  const f=(pending&&pending.i)||S.queue[S.qIndex]||S.last||cl().items[0]||lastRows[0];
+  if(f)makePlayer(f.vid);
 };
 function onReady(){
   pReady=true;
@@ -626,24 +647,32 @@ function onReady(){
 }
 function setPlayIcon(on){$('#icPlay').style.display=on?'none':'';$('#icPause').style.display=on?'':'none';}
 function onState(e){
-  if(e.data===YT.PlayerState.PLAYING){errRun=0;setPlayIcon(true);startTick();grabMeta();}
+  if(e.data===YT.PlayerState.PLAYING){errRun=0;retried='';clearBad(loadedVid);setPlayIcon(true);startTick();grabMeta();}
   else if(e.data===YT.PlayerState.ENDED){setPlayIcon(false);onEnd();}
   else setPlayIcon(false);
 }
-let errRun=0;
+let errRun=0,retried='';
+function markBad(v,on){
+  let ch=false;
+  S.lists.map(l=>l.items).concat([S.queue]).forEach(a=>a.forEach(x=>{if(x.vid===v&&!!x.bad!==on){if(on)x.bad=1;else delete x.bad;ch=true;}}));
+  if(ch){save();renderPl();}
+}
+const clearBad=v=>markBad(v,false);
 function onErr(e){
   const it=S.queue[S.qIndex];
   if(e.data===153||location.protocol==='file:'){
-    toast('index.html을 직접 열면 재생되지 않습니다. "MyTune 실행" 파일이나 웹 주소로 열어주세요.',5000);return;
+    toast('index.html을 직접 열면 재생되지 않습니다. 웹 주소로 열어주세요.',5000);return;
   }
-  const m={2:'재생할 수 없는 영상',5:'플레이어 미지원 영상',100:'삭제/비공개된 영상',101:'외부재생 차단된 영상',150:'외부재생 차단된 영상'};
-  if(it&&m[e.data]&&e.data!==5){
-    it.bad=1;
-    S.lists.forEach(l=>l.items.forEach(x=>{if(x.vid===it.vid)x.bad=1;}));
-    save();renderPl();
+  if(!it||loadedVid!==it.vid)return;              // 아직 재생을 누르지 않은 상태의 오류는 무시
+  const blocked=e.data===100||e.data===101||e.data===150;
+  if(!blocked&&retried!==it.vid){                 // 일시 오류는 같은 곡을 한 번 더 시도
+    retried=it.vid;
+    setTimeout(()=>{if(loadedVid===it.vid){try{player.loadVideoById({videoId:it.vid});}catch(x){}}},700);
+    return;
   }
-  if(++errRun>=5||S.queue.every(x=>x.bad)){toast('연속으로 재생에 실패해 멈췄습니다.',3000);return;}
-  toast((m[e.data]||'재생 오류')+' — 다음 곡으로',2400);
+  if(blocked)markBad(it.vid,true);                // 유튜브가 막은 곡만 '재생불가'로 표시
+  if(++errRun>=Math.min(5,S.queue.length)){toast(S.queue.length>1?'연속으로 재생하지 못해 멈췄습니다.':'이 곡은 재생할 수 없습니다.',3000);return;}
+  toast((e.data===100?'삭제/비공개된 영상':blocked?'외부재생 차단된 영상':'재생 오류')+' — 다음 곡으로',2400);
   const at=S.qIndex;
   setTimeout(()=>{if(S.qIndex===at)next(true);},800);
 }
@@ -689,9 +718,10 @@ function playItem(item,idx,list){
   if(Array.isArray(list))S.queue=list.slice();
   S.qIndex=(typeof idx==='number')?idx:S.queue.findIndex(x=>x.vid===item.vid);
   if(S.qIndex<0){S.queue.push(item);S.qIndex=S.queue.length-1;}
-  if(!pReady){pending={i:item,x:S.qIndex,l:S.queue.slice()};return;}
+  if(!pReady){pending={i:item,x:S.qIndex,l:S.queue.slice()};makePlayer(item.vid);renderNow();return;}
   abA=abB=null;$('#bA').classList.remove('on');$('#bB').classList.remove('on');
   $('#blank').style.display='none';$('#ytwrap').style.opacity='1';
+  loadedVid=item.vid;
   try{player.loadVideoById({videoId:item.vid});player.setPlaybackRate(+S.rate||1);player.setVolume(S.volume);}
   catch(e){toast('재생을 시작할 수 없습니다.');return;}
   checkStarted();
@@ -700,12 +730,13 @@ function playItem(item,idx,list){
   if(S.opt.autoLyrics)getLyrics(item);else clearLyr(item);
 }
 function toggle(){
-  if(!pReady){toast('플레이어 준비 중입니다.');return;}
   if(S.qIndex<0||!S.queue.length){
-    const l=cl(); const ok=l.items.filter(x=>!x.bad);
-    if(ok.length){playItem(ok[0],0,ok);return;}
-    toast('재생할 곡이 없습니다.');return;
+    const l=cl().items;
+    if(!l.length){toast('재생할 곡이 없습니다.');return;}
+    const i=Math.max(0,l.findIndex(x=>!x.bad));playItem(l[i],i,l);return;
   }
+  const it=S.queue[S.qIndex];
+  if(!pReady||loadedVid!==it.vid){playItem(it,S.qIndex);return;}   // 새로 연 직후: 곡을 먼저 불러온 뒤 재생
   let st=-1;try{st=player.getPlayerState();}catch(e){}
   if(st===YT.PlayerState.PLAYING)player.pauseVideo();else player.playVideo();
 }
@@ -716,7 +747,7 @@ function ytIds(){
   let rest=q.slice(at+1);
   if(S.repeat==='all'||S.shuffle)rest=rest.concat(q.slice(0,at));
   if(S.shuffle)for(let i=rest.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]];}
-  offIds=[...new Set([q[at]].concat(rest).filter(x=>x&&!x.bad&&okVid(x.vid)).map(x=>x.vid))].slice(0,50);
+  offIds=[...new Set([q[at]].concat(rest).filter(x=>x&&okVid(x.vid)).map(x=>x.vid))].slice(0,50);
   return offIds;
 }
 function toYt(){
@@ -803,13 +834,26 @@ async function ytApi(path,params){
   else if(/not been used|disabled/i.test(msg))h='구글 콘솔에서 YouTube Data API v3를 "사용"으로 켜주세요.';
   throw new Error(h||msg);
 }
-function toRow(v){
+/* 공식 음원 판별
+   1) '가수 - Topic' 채널(음반 유통사가 유튜브에 등록한 음원), VEVO
+   2) 유튜브 파트너가 직접 올린 영상(licensedContent)이면서 채널이 가수 본인이거나 음반사·기획사인 경우 */
+const LABEL_RE=/(official|오피셜|공식|entertainment|엔터테인먼트|\bent\b|labels?\b|records?\b|레코드|\bmusic\b|뮤직|smtown|1thek|원더케이|jyp|\byg\b|hybe|starship|cj\s*enm|kakao|\bkbs\b|\bmbc\b|\bsbs\b|mnet|m2\b)/i;
+const NOTSONG_RE=/(직캠|fancam|리액션|reaction|티저|teaser|안무|dance\s*practice|choreography|댄스\s*커버|비하인드|behind|인터뷰|interview|메이킹|making|따라\s*부르기|불러\s*보았|불러봤|부르기|tutorial|강좌|레슨|1절만|shorts)/i;
+function isOfficial(v,q){
+  const n=v.snippet||{},ch=dec(n.channelTitle||''),ti=dec(n.title||'');
+  if(NOTSONG_RE.test(ti))return false;
+  if(/\s-\sTopic$/i.test(ch)||/vevo$/i.test(ch)||/^Provided to YouTube by /.test(n.description||''))return true;
+  if(!(v.contentDetails&&v.contentDetails.licensedContent))return false;
+  const c=ch.replace(/official|오피셜|공식|채널|channel/gi,' ');
+  return LABEL_RE.test(ch)||same(c,ti)||(!!q&&same(c,q));
+}
+function toRow(v,q){
   const n=v.snippet||{},t=n.thumbnails||{};
   return{vid:v.id,title:dec(n.title),artist:dec((n.channelTitle||'').replace(/\s*-\s*Topic$/i,'')),
-    dur:iso(v.contentDetails&&v.contentDetails.duration),ok:!(v.status&&v.status.embeddable===false),
+    dur:iso(v.contentDetails&&v.contentDetails.duration),ok:!(v.status&&v.status.embeddable===false),off:isOfficial(v,q),
     thumb:(t.medium&&t.medium.url)||thumb(v.id)};
 }
-const passes=x=>x.ok&&okVid(x.vid)&&!(S.opt.noCover&&COVER_RE.test(x.title))&&!(S.opt.noLong&&x.dur>600);
+const passes=x=>x.ok&&okVid(x.vid)&&!(S.opt.official&&!x.off)&&!(S.opt.noCover&&COVER_RE.test(x.title))&&!(S.opt.noLong&&x.dur>600);
 
 async function searchPage(q,tok){
   const p={part:'snippet',q:q,type:'video',maxResults:'50',videoEmbeddable:'true',videoSyndicated:'true',
@@ -823,7 +867,7 @@ async function searchPage(q,tok){
   let rows=[];
   if(ids.length){
     const by={};
-    ((await ytApi('videos',{part:'snippet,contentDetails,status',id:ids.join(',')})).items||[]).forEach(v=>{by[v.id]=toRow(v);});
+    ((await ytApi('videos',{part:'snippet,contentDetails,status',id:ids.join(',')})).items||[]).forEach(v=>{by[v.id]=toRow(v,q);});
     rows=ids.map(i=>by[i]).filter(Boolean).filter(passes);
   }
   return{rows:rows,tok:j.nextPageToken||''};
@@ -842,6 +886,11 @@ async function doSearch(q){
   try{
     const r=await searchPage(q,'');
     if(seq!==srch.seq)return;
+    if(r.rows.length<12&&r.tok){            // 걸러져서 너무 적으면 한 번만 더 불러옴
+      const m=await searchPage(q,r.tok);
+      if(seq!==srch.seq)return;
+      const h=new Set(r.rows.map(x=>x.vid));r.rows=r.rows.concat(m.rows.filter(x=>!h.has(x.vid)));r.tok=m.tok;
+    }
     addHist(q);
     lastRows=r.rows;srch.tok=r.tok;srch.busy=false;
     if(!lastRows.length&&!srch.tok){boxMsg('결과 없음','다른 검색어로 찾거나 설정에서 필터를 꺼보세요.');return;}
@@ -875,15 +924,15 @@ async function showChart(){
   srch={q:'',tok:'',busy:false,seq:seq,head:'지금 인기 있는 노래'};lastRows=[];
   goTab('search');$('#v-search').scrollTop=0;
   try{
-    if(!S.chart||S.chart.d!==dayKey()||!S.chart.rows.length){
+    if(!S.chart||S.chart.d!==dayKey()||!S.chart.rows.length||S.chart.rows[0].off===undefined){
       $('#sres').innerHTML='<div class="ld"><span class="sp"></span>인기 음악 불러오는 중…</div>';
       const j=await ytApi('videos',{part:'snippet,contentDetails,status',chart:'mostPopular',videoCategoryId:'10',regionCode:'KR',maxResults:'50'});
-      S.chart={d:dayKey(),rows:(j.items||[]).map(toRow)};save();
+      S.chart={d:dayKey(),rows:(j.items||[]).map(v=>toRow(v,''))};save();
     }
     if(seq!==srch.seq)return;
     lastRows=S.chart.rows.filter(passes);
     if(!lastRows.length){boxMsg('인기 음악 없음','검색창에서 찾아보세요.');return;}
-    renderSearch();queueLyrCheck(lastRows);
+    renderSearch();queueLyrCheck(lastRows);makePlayer(lastRows[0].vid);
   }catch(e){if(seq===srch.seq)boxMsg('인기 음악을 불러오지 못했습니다',e.message);}
 }
 /* 이 기기에서 자주 찾은 검색어 */
@@ -1193,10 +1242,12 @@ function openSet(){
   $('#apiKey').value=S.apiKey||'';
   $('#swMusic').classList.toggle('on',!!S.opt.musicOnly);
   $('#swCover').classList.toggle('on',!!S.opt.noCover);
+  $('#swOff').classList.toggle('on',!!S.opt.official);
   $('#swLong').classList.toggle('on',!!S.opt.noLong);
   $('#swLyrMark').classList.toggle('on',!!S.opt.lyrMark);
   $('#swLyr').classList.toggle('on',!!S.opt.autoLyrics);
   $('#swMini').classList.toggle('on',!!S.opt.miniStart);
+  $('#swLow').classList.toggle('on',!!S.opt.lowQ);
   $('#mSet').classList.add('on');
 }
 
@@ -1317,17 +1368,19 @@ function bind(){
     $('#lyrTi').textContent='가사';toast('삭제했습니다.');
   };
 
-  ['swMusic','swCover','swLong','swLyrMark','swLyr','swMini'].forEach(id=>{
+  ['swMusic','swOff','swCover','swLong','swLyrMark','swLyr','swMini','swLow'].forEach(id=>{
     $('#'+id).onclick=e=>e.currentTarget.classList.toggle('on');});
   $('#bSetClose').onclick=()=>$('#mSet').classList.remove('on');
   $('#bSetSave').onclick=()=>{
     S.apiKey=$('#apiKey').value.trim();
     S.opt.musicOnly=$('#swMusic').classList.contains('on');
     S.opt.noCover=$('#swCover').classList.contains('on');
+    S.opt.official=$('#swOff').classList.contains('on');
     S.opt.noLong=$('#swLong').classList.contains('on');
     S.opt.lyrMark=$('#swLyrMark').classList.contains('on');
     S.opt.autoLyrics=$('#swLyr').classList.contains('on');
     S.opt.miniStart=$('#swMini').classList.contains('on');
+    S.opt.lowQ=$('#swLow').classList.contains('on');fitVideo();
     save();$('#mSet').classList.remove('on');toast('저장했습니다.');
     if(S.apiKey&&!lastRows.length)showChart();
   };
@@ -1400,6 +1453,7 @@ function renderAll(){
   if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.body.classList.add('ios');
   load();relayout();bind();renderAll();
   if(S.opt.miniStart)$('#stage').classList.add('mini');
+  fitVideo();if(window.ResizeObserver)new ResizeObserver(fitVideo).observe($('#ytwrap'));else addEventListener('resize',fitVideo);
   if(S.apiKey)showChart();
   if(S.last){
     if(!S.queue.length)S.queue=[S.last];
