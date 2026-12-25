@@ -278,11 +278,21 @@ body.ios .cv{flex:0 0 auto}
 .chips::-webkit-scrollbar{display:none}
 /* 스크롤해도 버튼 줄은 위에 고정 */
 .view>.chips{position:sticky;top:-2px;z-index:5;margin:-2px -2px 4px;padding:6px 2px 9px;background:var(--bar);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
-@media (min-width:1000px){.view>.chips{top:-6px;margin:-6px -10px 4px;padding:10px 10px 10px;background:var(--bar);border-bottom:1px solid var(--line)}}
+@media (min-width:1000px){.view>.chips{flex-wrap:wrap;overflow:visible;top:-6px;margin:-6px -10px 4px;padding:10px 10px 10px;background:var(--bar);border-bottom:1px solid var(--line)}}
 .chip{flex:0 0 auto;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
 .chip:hover{border-color:var(--line2);color:var(--text)}
 .chip.on{background:var(--grad);border-color:transparent;color:#fff}
 .chip small{opacity:.75;margin-left:3px}
+/* 내가 검색한 탭: 파란색 + 돋보기 + 삭제 버튼. 기본 탭은 삭제할 수 없음 */
+.chip.my{display:inline-flex;align-items:center;padding:0;background:rgba(84,142,255,.15);border-color:rgba(84,142,255,.45);color:#a9c9ff}
+.chip.my button{color:inherit;font:inherit;display:inline-flex;align-items:center;align-self:stretch}
+.chip.my [data-k]{gap:5px;padding:6px 2px 6px 11px}
+.chip.my [data-x]{padding:0 10px 0 6px;opacity:.7}
+.chip.my [data-x]:hover{opacity:1}
+.chip.my:hover{border-color:rgba(84,142,255,.8);color:#cfe0ff}
+.chip.my.on{background:linear-gradient(120deg,#3b76f0,#7c4df0);border-color:transparent;color:#fff}
+:root[data-theme=light] .chip.my:not(.on){background:rgba(59,118,240,.1);border-color:rgba(59,118,240,.4);color:#2458c9}
+@media (pointer:coarse){.chip.my [data-x]{padding:0 12px 0 9px}}
 .shd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 8px}
 .shd h3{margin:0;font-size:11.5px;color:var(--muted);font-weight:700}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 13px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-weight:700;font-size:12.5px;transition:border-color .15s,background .15s}
@@ -1382,13 +1392,25 @@ function addHist(q){
   if(k.length>60)k.sort((a,b)=>S.hist[a].t-S.hist[b].t).slice(0,k.length-60).forEach(x=>delete S.hist[x]);
   save();renderQuick();
 }
+const myTabs=()=>Object.keys(S.hist).filter(k=>!QUICK.includes(k)).sort((a,b)=>S.hist[b].n-S.hist[a].n||S.hist[b].t-S.hist[a].t).slice(0,8);
+/* 검색 탭 하나 삭제. 화면에 안 보이던 옛 기록이 대신 튀어나오지 않게 보이던 것만 남김 */
+function delTab(k){
+  const keep=myTabs().filter(x=>x!==k),h={};
+  Object.keys(S.hist).forEach(x=>{if(x!==k&&(QUICK.includes(x)||keep.includes(x)))h[x]=S.hist[x];});
+  S.hist=h;save();
+  if(srch.q===k){$('#q').value='';showChart();}
+  else{const x=$('#quick').scrollLeft;renderQuick();$('#quick').scrollLeft=x;}
+  toast('"'+k+'" 탭을 지웠습니다.');
+}
 function renderQuick(){
-  const mine=Object.keys(S.hist).filter(k=>!QUICK.includes(k)).sort((a,b)=>S.hist[b].n-S.hist[a].n||S.hist[b].t-S.hist[a].t).slice(0,8);
+  const mine=myTabs();
   if(srch.q&&!QUICK.includes(srch.q)&&!mine.includes(srch.q))mine.unshift(srch.q);
   const chip=k=>'<button class="chip'+(k===srch.q||k===srch.tab?' on':'')+'" data-k="'+esc(k)+'">'+esc(k)+'</button>';
+  const my=k=>'<span class="chip my'+(k===srch.q?' on':'')+'"><button data-k="'+esc(k)+'"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>'+esc(k)+'</button>'+
+    '<button data-x="'+esc(k)+'" aria-label="'+esc(k)+' 검색 탭 삭제" title="이 검색 탭 삭제"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></span>';
   const box=$('#quick');
-  box.innerHTML='<button class="chip'+(srch.chart?' on':'')+'" data-c="chart">인기곡</button>'+mine.map(chip).join('')+
-    QUICK.map(chip).join('')+(Object.keys(S.hist).length?'<button class="chip" data-c="clear">기록 지우기</button>':'');
+  box.innerHTML='<button class="chip'+(srch.chart?' on':'')+'" data-c="chart">인기곡</button>'+mine.map(my).join('')+
+    QUICK.map(chip).join('')+(mine.length?'<button class="chip" data-c="clear">기록 지우기</button>':'');
   const on=$('.chip.on',box);
   if(on){const a=on.getBoundingClientRect(),b=box.getBoundingClientRect();box.scrollLeft+=a.left-b.left-(b.width-a.width)/2;}
 }
@@ -1852,8 +1874,9 @@ function bind(){
   $$('#tabs button').forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
   $('#bSearch').onclick=()=>doSearch($('#q').value);
   $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#q').blur();doSearch($('#q').value);}});
-  $('#quick').addEventListener('click',e=>{const c=e.target.closest('[data-c]');
-    if(c){if(c.dataset.c==='chart'){$('#q').value='';showChart();}else{S.hist={};save();renderQuick();toast('검색 기록을 지웠습니다.');}return;}
+  $('#quick').addEventListener('click',e=>{const dx=e.target.closest('[data-x]');if(dx){e.stopPropagation();delTab(dx.dataset.x);return;}
+    const c=e.target.closest('[data-c]');
+    if(c){if(c.dataset.c==='chart'){$('#q').value='';showChart();}else{S.hist={};save();if(srch.q){$('#q').value='';showChart();}else renderQuick();toast('검색한 탭을 모두 지웠습니다.');}return;}
     const b=e.target.closest('[data-k]');if(!b)return;if(QUICK.includes(b.dataset.k)){$('#q').value='';showTab(b.dataset.k);}else{$('#q').value=b.dataset.k;doSearch(b.dataset.k);}});
   $('#bSet').onclick=openSet;
   const bs=$('#bSetup');if(bs)bs.onclick=openSet;
