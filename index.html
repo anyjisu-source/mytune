@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MyTune">
-<meta name="application-name" content="MyTune"><meta name="mytune-version" content="9.2.0">
+<meta name="application-name" content="MyTune"><meta name="mytune-version" content="9.2.2">
 <title>MyTune · 나만의 음악 플레이어</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" media="print" onload="this.media='all'">
@@ -1530,23 +1530,19 @@ body.lfull .toast{bottom:calc(236px + var(--sb))}
 .matched90 button.btn{display:block;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:none;min-height:40px}
 #sres.picking .matched90{display:none}
 
-#eq.listening91{pointer-events:auto;cursor:pointer}#mic91{margin:8px 0}#mic91[aria-pressed=true]{color:var(--pink)}#offFast,#offSlow{touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
-/* 9.2 재생 중인 트랙 · 홈의 레코드와 같은 색조 */
+#offFast,#offSlow{touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
+/* 9.2.2 투명 LP · 사진 위에 홈과 빛 반사만 회전 */
 .songLine.on .songPic{position:relative;overflow:hidden}
-:is(.row.on .th,.songLine.on .songPic)::before{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(110deg,rgba(16,11,28,.4),rgba(16,11,28,.69)),linear-gradient(15deg,rgba(var(--tone),.18),transparent);
-}
 :is(.row.on .th,.songLine.on .songPic)::after{
   content:"";position:absolute;pointer-events:none;left:50%;top:50%;height:88%;width:auto;aspect-ratio:1;
-  border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1px rgba(255,226,186,.65),0 2px 5px #100a1bba;
+  border-radius:50%;transform:translate(-50%,-50%);
+  box-shadow:0 0 0 1px #ffe6bfbb,0 1px 3px #100a1b66,inset 0 0 0 1px #22163166;
   background:
-    radial-gradient(circle,#1a1027 0 5%,#ffe3ae 6% 8%,transparent 9%),
-    radial-gradient(circle at 52% 39%,#7b323f 0 2.4%,transparent 3.5%),
-    radial-gradient(circle,transparent 0 23%,#6730457a 24% 25%,transparent 26% 29%,#281632 30% 32%,transparent 33%),
-    radial-gradient(circle at center,var(--a1) 0 16%,#ffcd81 28%,transparent 30%),
-    repeating-radial-gradient(circle,transparent 0 1.2px,#f1c8e332 1.35px 1.75px,transparent 2.1px),
-    conic-gradient(from 11deg,#1e1832 0deg,#312141 42deg,#a5849d 55deg,#45324c 68deg,#21152f 80deg,#110d21 167deg,#352340 195deg,#7f5d78 219deg,#dcb5ae 228deg,#412e49 244deg,#211933 283deg,#1e1832 360deg);
+    radial-gradient(circle,#191222cc 0 4%,#fff1cdda 5% 7%,transparent 8%),
+    radial-gradient(circle at 52% 40%,#fff7e8cf 0 2%,transparent 3%),
+    radial-gradient(circle,rgba(var(--tone),.36) 0 18%,#ffdfad99 19% 21%,#20163166 22% 23%,transparent 24%),
+    repeating-radial-gradient(circle,transparent 0 1.35px,#fff2dc38 1.6px 1.9px,#19112a24 2.1px,transparent 2.45px),
+    conic-gradient(from 11deg,#1c152c2e 0deg,#30243d30 39deg,#fff1d94a 50deg,#fff9ee91 55deg,#ffeddf42 61deg,#20142c25 77deg,#100d222e 168deg,#261b3426 205deg,#ffe4f048 220deg,#fff5e38a 228deg,#ffe9db36 235deg,#20163228 250deg,#1c152c2e 360deg);
   animation:spin92 4.8s linear infinite paused;
 }
 body.playing :is(.row.on .th,.songLine.on .songPic)::after{animation-play-state:running}
@@ -1767,7 +1763,7 @@ body.playing :is(.row.on .th,.songLine.on .songPic)::after{animation-play-state:
 </div></div>
 <!-- ===== 설정 ===== -->
 <div class="mask" id="mSet"><div class="modal">
-  <h2>설정 <small class="version">MyTune 9.2</small></h2>
+  <h2>설정 <small class="version">MyTune 9.2.2</small></h2>
 <details class="pref" id="setKey"><summary>YouTube 연결<small id="sumKey"></small></summary><div class="prefBody">  <p>유튜브 검색에는 본인 구글 계정의 <b>YouTube Data API 키</b>가 필요합니다. 한 번 저장하면 이 기기에 계속 유지됩니다.</p>
   <div class="fld">
     <label>YouTube Data API 키</label>
@@ -1801,9 +1797,8 @@ body.playing :is(.row.on .th,.songLine.on .songPic)::after{animation-play-state:
 </div><div class="hlp">기기 설정을 선택하면 밝을 때는 라일락 화이트, 어두울 때는 마지막으로 고른 다크 테마로 바뀝니다.</div></div>  <div class="fld"><label>글씨 크기</label><div class="seg" id="segFs"><button data-f="0">보통</button><button data-f="1">크게</button><button data-f="2">아주 크게</button></div></div>  <div class="swr"><div><div class="lb">홈 화면으로 시작</div><div class="ds">끄면 인기곡이 먼저 나옵니다</div></div><div class="sw on" id="swHome"></div></div>
   <div class="swr"><div><div class="lb">표지에 맞춘 강조색</div><div class="ds">현재 곡의 썸네일 색을 재생 버튼과 메뉴에 적용해요.</div></div><div class="sw on" id="swColor90"></div></div>
   <div class="swr"><div><div class="lb">앨범 사진 색 배경</div><div class="ds">듣는 노래에 맞춰 재생창 배경색이 바뀝니다</div></div><div class="sw on" id="swArt"></div></div>
-  <div class="swr"><div><div class="lb">재생 중 파형 효과</div><div class="ds">재생 위치와 가사 시작 시각에 맞춰 움직여요.</div></div><div class="sw on" id="swEq"></div></div>
-  <div class="fld"><label>스피커 소리에 반응하는 파형</label><div id="micState91" role="status" class="hlp"></div><button class="btn s" id="mic91" type="button">이번 곡에 마이크 켜기</button>
-  <div class="hlp">선택 기능이에요. 스피커와 주변 소리를 기기 안에서만 분석해요. 녹음과 전송은 하지 않아요. 이어폰은 기본 파형을 권장해요. 일시정지·곡 변경·다른 탭 이동 시 꺼져요.</div></div></div></details><details class="pref" id="setPlay"><summary>재생과 타이머<small id="sumPlay"></small></summary><div class="prefBody">  <div class="swr" id="rowWake"><div><div class="lb">재생 중 화면 켜두기</div><div class="ds" id="wakeTx">노래가 나오는 동안 화면이 저절로 꺼지지 않습니다</div></div><div class="sw on" id="swWake"></div></div>
+  <div class="swr"><div><div class="lb">곡명 옆 파형 효과</div><div class="ds">재생 위치와 가사 시작 시각을 따라 움직이는 애니메이션이에요.</div></div><div class="sw on" id="swEq"></div></div>
+</div></details><details class="pref" id="setPlay"><summary>재생과 타이머<small id="sumPlay"></small></summary><div class="prefBody">  <div class="swr" id="rowWake"><div><div class="lb">재생 중 화면 켜두기</div><div class="ds" id="wakeTx">노래가 나오는 동안 화면이 저절로 꺼지지 않습니다</div></div><div class="sw on" id="swWake"></div></div>
   <div class="swr"><div><div class="lb">저장된 곡으로 이어 듣기</div><div class="ds">내 목록·기록·저장한 인기곡에서만 선택해요. 자동 검색은 0회예요.</div></div><div class="sw on" id="swAuto"></div></div><button class="btn" id="setTimer">취침 타이머</button></div></details><details class="pref" id="setSearch"><summary>검색 필터<small id="sumSearch"></small></summary><div class="prefBody">  <div class="swr"><div><div class="lb">음악 카테고리만</div><div class="ds">끄면 다른 카테고리에서도 곡을 찾아요. 검색 결과 보관은 별도예요.</div></div><div class="sw on" id="swMusic"></div></div>
   <div class="swr"><div><div class="lb">공식 음원 필터</div><div class="ds">발매 음원과 공식 뮤직비디오를 우선해요. 필터를 바꾸면 저장한 결과를 다시 정리해요.</div></div><div class="sw on" id="swOff"></div></div>
   <div class="swr"><div><div class="lb">같은 노래 묶기</div><div class="ds">음원과 뮤직비디오가 있으면 하나만 표시</div></div><div class="sw on" id="swGroup"></div></div>
@@ -2216,7 +2211,6 @@ function playBlocked(){
   if(!halted&&!document.hidden){setDock('live');toast('영상 안의 재생 버튼을 눌러 주세요.',3500);}
 }
 function pauseForExit(){
-  micStop91();
   flushTime90();posSave(true);halted=true;extWait='';pending=null;clearTimeout(retryWait);
   clearTimeout(readyWait);clearTimeout(startChk);clearTimeout(restWait);
   stopTick();
@@ -2416,52 +2410,11 @@ function onReady(e){
   try{player.setVolume(S.volume);}catch(e){}
   if(pending){const p=pending;pending=null;if(!document.hidden&&!halted)playItem(p.i,p.x,null,null,p.s);else setDock("rest");}
 }
-/* 기본 모드는 재생 위치·가사 시각 기반의 시각화. 마이크는 현재 재생 중인 곡에서만 명시적으로 시작한다. */
-let eqPlay=false,eqRun=false,eqLv=0,eqLast=0,mic91=null;
-function micUI91(){
-  const b=$('#mic91'),c=$('#eq'),on=!!mic91;
-  b.textContent=on?'마이크 끄기':'이번 곡에 마이크 켜기';
-  b.setAttribute('aria-pressed',String(on));
-  $('#micState91').textContent=on?(mic91.bins?'마이크로 주변 소리를 분석 중이에요. 파형을 누르면 꺼져요.':'마이크 연결 중…'):'마이크 꺼짐 · 기본 파형은 재생 위치와 가사에 맞춰 움직여요.';
-  c.classList.toggle('listening91',on);
-  if(on){c.removeAttribute('aria-hidden');c.setAttribute('role','button');c.tabIndex=0;c.setAttribute('aria-label','마이크 끄기');c.title='마이크 끄기';}
-  else{c.setAttribute('aria-hidden','true');for(const k of ['role','tabindex','aria-label','title'])c.removeAttribute(k);}
-}
-function micStop91(){
-  const m=mic91;if(!m)return;
-  mic91=null;m.stream?.getTracks().forEach(t=>t.stop());
-  try{m.source?.disconnect();m.analyser?.disconnect();m.ctx?.close().catch(()=>{});}catch(_){}
-  micUI91();
-}
-async function micStart91(){
-  if(mic91){micStop91();return;}
-  if(!eqPlay||!loadedVid||document.hidden){toast('노래 재생 중에 켜 주세요.');return;}
-  if(!S.opt.eq||reduceFx.matches){toast('파형 효과를 켜고 기기의 동작 줄이기를 확인해 주세요.');return;}
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!window.isSecureContext||!AC||!navigator.mediaDevices?.getUserMedia){toast('이 브라우저에서는 마이크를 사용할 수 없어요.',3600);return;}
-  if(!confirm('이번 곡 동안 마이크로 스피커와 주변 소리를 분석할까요?\n소리는 녹음하거나 전송하지 않아요. 이어폰 소리는 잡히지 않을 수 있어요.\n일시정지, 곡 변경, 탭을 벗어나면 꺼져요.'))return;
-  const m=mic91={vid:loadedVid};micUI91();
-  try{
-    m.ctx=new AC();
-    const ready=m.ctx.resume();
-    ready.catch(()=>{if(mic91===m)micStop91();});
-    const stream=await navigator.mediaDevices.getUserMedia({video:false,audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-    if(mic91!==m||m.vid!==loadedVid||!eqPlay||document.hidden||!S.opt.eq){
-      stream.getTracks().forEach(t=>t.stop());if(mic91===m)micStop91();return;
-    }
-    m.stream=stream;
-    for(const t of stream.getTracks())t.onended=()=>{if(mic91===m)micStop91();};
-    await ready;if(mic91!==m)return;
-    m.source=m.ctx.createMediaStreamSource(stream);
-    const a=m.analyser=m.ctx.createAnalyser();
-    a.fftSize=2048;a.smoothingTimeConstant=.73;a.minDecibels=-87;a.maxDecibels=-24;
-    m.bins=new Uint8Array(a.frequencyBinCount);m.source.connect(a);
-    micUI91();eqSet();toast('마이크 사용 중 · 파형을 누르면 꺼져요.',3200);
-  }catch(e){if(mic91===m){micStop91();toast('마이크 연결이 안 돼 기본 파형을 유지해요.',3200);}}
-}
+/* Song title animation uses only playback time and available lyric timing. */
+let eqPlay=false,eqRun=false,eqLv=0,eqLast=0;
 function eqSet(on){
   if(on!==undefined)eqPlay=!!on;
-  if(!eqPlay||!S.opt.eq||reduceFx.matches){micStop91();return;}
+  if(!eqPlay||!S.opt.eq||reduceFx.matches)return;
   if(!eqRun){eqRun=true;eqLast=0;requestAnimationFrame(eqDraw);}
 }
 function line91(arr,t){
@@ -2469,22 +2422,9 @@ function line91(arr,t){
   while(lo<hi){const i=(lo+hi)>>1;if(arr[i].t<=t)lo=i+1;else hi=i;}
   return lo-1;
 }
-function bands91(m,n){
-  m.analyser.getByteFrequencyData(m.bins);
-  const out=[],unit=m.analyser.fftSize/m.ctx.sampleRate;
-  const edge=i=>Math.max(1,Math.floor(55*Math.pow(220,i/n)*unit));
-  for(let i=0;i<n;i++){
-    const a=edge(i),b=Math.min(m.bins.length,Math.max(a+1,edge(i+1)));
-    let value=0;
-    for(let k=a;k<b;k++)value=Math.max(value,m.bins[k]);
-    out.push(value/255);
-  }
-  return out;
-}
 function eqDraw(ms){
   if(eqLast&&ms-eqLast<31){requestAnimationFrame(eqDraw);return;}
   const c=$('#eq'),W=c.clientWidth,H=c.clientHeight,active=eqPlay&&S.opt.eq&&!document.hidden&&!reduceFx.matches;
-  if(!active)micStop91();
   const dt=eqLast?Math.min(.1,(ms-eqLast)/1000):.03;eqLast=ms;
   if(!W||!H||lfOnNow()){
     if(!active){eqRun=false;eqLv=0;return;}
@@ -2498,18 +2438,15 @@ function eqDraw(ms){
   x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,W,H);
   if(!active&&eqLv<.02){eqRun=false;eqLv=0;return;}
   const tone=getComputedStyle(document.documentElement).getPropertyValue('--tone').trim();
-  const pad=mic91?13:0,n=Math.max(1,Math.floor((W-pad)/4.6)),p=(W-pad)/n,y=H/2;
-  let bands;
-  if(mic91?.bins)try{bands=bands91(mic91,n);}catch(_){micStop91();}
+  const n=Math.max(1,Math.floor(W/4.6)),p=W/n,y=H/2;
   const time=t+lyrOff(),idx=L.vid===loadedVid?line91(L.syn,time):-1;
   const l=L.syn[idx],pulse=l?.x?Math.exp(-4*(time-l.t)):0;
   const phase=String(loadedVid||'').split('').reduce((z,a)=>(z*31+a.charCodeAt(0))%101,0)/17;
-  if(mic91){x.beginPath();x.arc(5,y,3.3,0,Math.PI*2);x.fillStyle='#ff5f72';x.fill();}
   x.lineCap='round';x.lineWidth=1.6;
   for(let i=0;i<n;i++){
     const k=Math.sin((i+.5)/n*Math.PI),a=t+phase;
-    const amp=bands?bands[i]:k*(.52+.45*pulse)*Math.abs(.52*Math.sin(a*5+i*.93)+.27*Math.sin(a*7-i*1.6)+.21*Math.sin(a*2.6+i*.5));
-    const v=eqLv*H*Math.min(.45,.009+.44*amp),pos=pad+p*(i+.5);
+    const amp=k*(.52+.45*pulse)*Math.abs(.52*Math.sin(a*5+i*.93)+.27*Math.sin(a*7-i*1.6)+.21*Math.sin(a*2.6+i*.5));
+    const v=eqLv*H*Math.min(.45,.009+.44*amp),pos=p*(i+.5);
     x.strokeStyle='rgba('+tone+','+((.55+.43*k)*eqLv).toFixed(3)+')';x.beginPath();x.moveTo(pos,y-v);x.lineTo(pos,y+v);x.stroke();
   }
   requestAnimationFrame(eqDraw);
@@ -2650,7 +2587,6 @@ function playItem(item,idx,list,from,start){
   if(!item||!/^[A-Za-z0-9_-]{11}$/.test(item.vid||'')){toast('재생할 수 없는 항목입니다.');return;}
   if(document.hidden)return;
   clearTimeout(retryWait);clearTimeout(startChk);clearTimeout(restWait);
-  if(mic91&&mic91.vid!==item.vid)micStop91();
   if(loadedVid!==item.vid)retried='';
   if(Array.isArray(list)){extVid='';extWait='';}
   beginPlayback();
@@ -5720,11 +5656,7 @@ function anchor92(){
 }
 
 function bind(){
-  bind90();bindMobile();micUI91();
-  $('#mic91').onclick=micStart91;
-  $('#eq').onclick=micStop91;
-  $('#eq').onkeydown=e=>{if(mic91&&(e.key==='Enter'||e.key===' ')){e.stopPropagation();e.preventDefault();micStop91();}};
-  window.addEventListener('pagehide',micStop91);bind71();bind80();bind83();
+  bind90();bindMobile();bind71();bind80();bind83();
   $('#copy72').onclick=()=>saveFile(true);
   $('#reload72').onclick=()=>{if(confirm('현재 탭의 저장되지 않은 변경을 닫고 저장된 최신 목록을 열까요?'))location.reload();};
 
@@ -6086,7 +6018,7 @@ function bind(){
   window.addEventListener('beforeunload',()=>{if(eqPlay)posSave(true);});
   // 탭 복귀 시 자동 재생은 하지 않고, 영상 자체의 재생 버튼도 다시 허용한다.
   const visibleAgain=()=>{
-    if(document.hidden){micStop91();lyrQ=[];pauseForExit();return;}
+    if(document.hidden){lyrQ=[];pauseForExit();return;}
     scheduleMarks73();try{if(halted&&pReady&&player.getPlayerState()===YT.PlayerState.PAUSED){halted=false;setDock('rest');}}catch(e){}
   };
   document.addEventListener('visibilitychange',visibleAgain);
