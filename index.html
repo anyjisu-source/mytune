@@ -439,22 +439,44 @@ body.ios #vol{display:none}
 .opt b{display:block;font-size:15px;margin-bottom:4px}
 .opt span{display:block;font-size:12.5px;line-height:1.65;color:var(--soft)}
 .opt i{font-style:normal;color:var(--pink);font-weight:700}
-@media (min-width:1000px){#bOff,#bYt{display:none!important}}
+@media (min-width:1000px){#bOff{display:none!important}}
+/* 폰: 재생 버튼을 항상 정가운데에 (PC 는 그대로) */
+@media (max-width:999px){
+  body.big .ctl{display:grid;grid-template-columns:repeat(4,minmax(0,3fr)) auto repeat(3,minmax(0,4fr));gap:0;justify-items:center;align-items:center}
+  body.big .ctl .cb:not(.play){width:100%;max-width:54px}
+  body.big .ctl .cv{width:100%;max-width:54px}
+  body.big .ctl #bPrev{justify-self:end}
+  body.big .ctl #bNext{justify-self:start}
+  /* 접은 재생기: 제목과 버튼을 가운데로 */
+  body:not(.big):not(.novid) .pinfo{text-align:center}
+  body:not(.big):not(.novid) .pinfo #bOff{margin-left:auto;margin-right:auto}
+  body:not(.big):not(.novid) .ctl{justify-content:center;gap:0}
+  body:not(.big):not(.novid) .ctl #bPrev{display:flex;width:44px;height:44px;flex:0 0 auto}
+}
+@media (max-width:999px) and (orientation:landscape) and (max-height:520px){body:not(.big):not(.novid) .ctl #bPrev{display:none}body:not(.big):not(.novid) .pinfo{text-align:left}}
+.xtra{display:none}
 /* 폰: 썸네일 자리에 영상이 나오므로 썸네일 대신 파형만 가는 띠로 표시 */
 @media (max-width:999px){
   body.big .pinfo .art{background:none!important;border:0;box-shadow:none;border-radius:0}
   body.big:not(.vsm) .pinfo .art{display:none}
-  body.big.vsm .pinfo{grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 30px auto 1fr;gap:9px 8px}
-  body.big.vsm #vslot{grid-row:1/5}
-  body.big.vsm .pinfo .tx{grid-column:2/4;grid-row:1;padding-top:4px}
-  body.big.vsm .pinfo .art{grid-column:2/4;grid-row:2;width:100%;height:30px}
+  body.big.vsm .pinfo{grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 24px auto auto 1fr;gap:7px 8px}
+  body.big.vsm #vslot{grid-row:1/6}
+  body.big.vsm .pinfo .tx{grid-column:2/4;grid-row:1;padding-top:1px}
+  body.big.vsm .pinfo .art{grid-column:2/4;grid-row:2;width:100%;height:24px}
   body.big.vsm .pinfo .side{grid-column:2/4;grid-row:3;flex-direction:row;gap:8px}
-  body.big.vsm .pinfo .side .mini{flex:1 1 0;width:auto;height:36px}
-  body.big.vsm .pinfo #bYt,body.big.vsm .pinfo #bOff{grid-row:4;align-self:end;justify-self:stretch;height:42px;padding:0 2px}
-  body.big.vsm .pinfo #bYt{grid-column:2}
-  body.big.vsm .pinfo #bOff{grid-column:3}
-  body:not(.big):not(.novid) .pinfo #bYt{display:block;height:auto;margin-top:9px;padding:6px 11px}
-  body:not(.big):not(.novid) .pinfo #bYt br{display:none}
+  body.big.vsm .pinfo .side .mini{flex:1 1 0;width:auto;height:32px}
+  /* 하트·타이머·음소거는 제목 옆으로 빼고, 아래 줄은 섞기·이전·재생·다음·반복만 */
+  body.big.vsm .xtra{display:grid;grid-column:2/4;grid-row:4;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .xtra .cb,.xtra #bMute{position:relative;width:100%!important;height:32px!important;border-radius:9px!important;border:1px solid var(--line);color:var(--muted);display:flex;align-items:center;justify-content:center}
+  .xtra .cv{display:block;width:100%;max-width:none;min-width:0}
+  .xtra .cb.on{color:var(--strong)}
+  .xtra .cb::before,.xtra #bMute::before{content:"";position:absolute;inset:-4px -3px}
+  @media (max-width:380px){body.big.vsm .xtra{gap:4px}}
+  body.big.vsm .ctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto minmax(0,1fr) minmax(0,1fr);margin:8px 0 4px}
+  body.big.vsm .ctl .cb:not(.play){max-width:64px}
+  body.big.vsm .ctl #bPrev,body.big.vsm .ctl #bNext{justify-self:center}
+  body.big.vsm .pinfo #bOff{grid-column:2/4;grid-row:5;align-self:end;justify-self:stretch;height:36px;font-size:12.5px}
+  body:not(.big):not(.novid) .pinfo #bOff{display:block;height:34px;margin-top:9px;padding:0 13px;font-size:12px}
 }
 /* 전체 화면 가사 */
 #lfBar,#lfX{display:none}
@@ -555,8 +577,7 @@ body.pip #lyrPanel{display:none!important}
             <div class="tt mqb" id="pTitle">재생 중인 곡 없음</div>
             <div class="ar" id="pArtist">—</div>
           </div>
-          <button class="mini app" id="bYt" title="지금 곡을 유튜브에서 영상으로 보기">유튜브 <br>보기</button>
-          <button class="mini app" id="bOff" title="듣던 목록을 유튜브 앱으로 넘겨 화면을 끄고 듣기">유튜브로<br>이어듣기</button>
+          <button class="mini app" id="bOff" title="지금 곡부터 듣던 목록을 유튜브에서 영상으로 이어 보기">유튜브로 보기</button>
           <div class="side">
             <button class="mini" id="bMini" title="영상 크게/작게" aria-label="영상 크게/작게">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>
@@ -565,6 +586,7 @@ body.pip #lyrPanel{display:none!important}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
             </button>
           </div>
+          <div class="xtra" id="xtra"></div>
         </div>
 
         <div class="seekrow">
@@ -920,6 +942,9 @@ const vBig=()=>S.opt.vBig===null||S.opt.vBig===undefined?MQ.matches:!!S.opt.vBig
 function fitVideo(){
   const b=document.body.classList,v=$('#vslot');
   b.toggle('vsm',!vBig()||(!MQ.matches&&innerWidth>innerHeight&&innerHeight<=520));b.toggle('novid',!loadedVid);                                              // 아직 튼 노래가 없으면 폰에서는 얇은 줄
+  // 폰에서 작은 영상일 때만 버튼 세 개를 제목 옆으로 옮김(영상 iframe 은 건드리지 않음)
+  const X=$('#xtra'),up=!MQ.matches&&b.contains('vsm'),k=$('#bLike'),m=$('#bTimer'),cv=$('.cv');
+  if(up!==(k.parentNode===X)){if(up)X.append(k,m,cv);else{$('.ctl').prepend(k,m);$('.ctl').append(cv);}}
   if(!v.offsetWidth||b.contains('lfull'))return;
   const l=$('.left'),a=v.getBoundingClientRect(),c=l.getBoundingClientRect(),st=$('#stage').style;
   st.setProperty('--sx',a.left-c.left-l.clientLeft+l.scrollLeft+'px');st.setProperty('--sy',a.top-c.top-l.clientTop+l.scrollTop+'px');
@@ -2374,12 +2399,8 @@ function bind(){
   $('#bFull').onclick=lfOpen;$('#lfX').onclick=lfClose;$('#lfPrev').onclick=prev;$('#lfNext').onclick=()=>next(false);$('#lfPlay').onclick=toggle;
   document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&lfFs)lfClose();});
 
-  $('#bYt').onclick=e=>{
-    e.stopPropagation();const it=S.queue[S.qIndex];if(!it){toast('먼저 곡을 재생해 주세요.');return;}
-    let t=0;try{t=Math.floor(player.getCurrentTime()||0);player.pauseVideo();}catch(x){}
-    const a=document.createElement('a');a.href='https://www.youtube.com/watch?v='+it.vid+(t>5?'&t='+t+'s':'');a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
-  };
-  $('#bOff').onclick=()=>{
+  $('#bOff').onclick=e=>{
+    e.stopPropagation();
     if(S.qIndex<0||!S.queue.length){toast('먼저 곡을 재생해 주세요.');return;}
     ytIds();toYt();
   };
@@ -2420,7 +2441,7 @@ function bind(){
     renderQueue();$('#mQueue').classList.add('on');
   };
   $('.left').addEventListener('click',e=>{
-    if(MQ.matches||lfOnNow()||document.body.classList.contains('big')||e.target.closest('#bPlay,#bNext,#bYt'))return;
+    if(MQ.matches||lfOnNow()||document.body.classList.contains('big')||e.target.closest('#bPlay,#bNext,#bPrev,#bOff'))return;
     setBig(true);
   });
   $('#bFold').onclick=e=>{e.stopPropagation();setBig(false);};
