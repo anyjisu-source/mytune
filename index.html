@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MyTune">
-<meta name="application-name" content="MyTune"><meta name="mytune-version" content="9.7.0">
+<meta name="application-name" content="MyTune"><meta name="mytune-version" content="9.7.1">
 <title>MyTune · 나만의 음악 플레이어</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" media="print" onload="this.media='all'">
@@ -220,7 +220,7 @@ body.ios .cv{flex:0 0 auto}
 .nx small{display:block;font-size:calc(12px*var(--fs));color:var(--muted);line-height:1.3}
 .nx .nt{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:calc(13px*var(--fs));font-weight:600;color:var(--soft);line-height:1.45}
 .nx:hover .nt{color:var(--strong)}
-.ctl .cb{flex:0 0 auto;width:38px;height:42px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:var(--text);transition:background .15s,transform .1s}
+.ctl .cb{flex:0 0 auto;width:40px;aspect-ratio:1;height:auto;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--text);transition:background .15s,transform .1s}
 .ctl .cb:hover{background:var(--card2)}
 .ctl .cb:active{transform:scale(.92)}
 .ctl .play{width:54px;height:54px;background:var(--grad);color:#fff;box-shadow:0 6px 20px rgba(var(--tone),.35)}
@@ -480,7 +480,7 @@ body.ios #vol{display:none}
   #bOff img+svg{display:none}
   /* 재생방식 · 이전 · 재생(정가운데) · 다음 · 볼륨 */
   body.big .ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto repeat(2,minmax(0,1fr));justify-items:center;gap:0;margin:8px 0 4px}
-  body.big .ctl .cb{width:52px;height:48px}
+  body.big .ctl .cb{width:48px}
   body.big .ctl .play{width:60px;height:60px}
   .ctl #bShuffle,.ctl #bRepeat{display:none}
   .ctl #bVol{color:var(--text)}
@@ -1147,8 +1147,8 @@ body.lfull .toast{bottom:calc(236px + var(--sb))}
 }
 @media(max-width:355px){
  
- body[data-dock=live]:not(.big) .left>.player .ctl :is(#bPlay,#bNext,#bPrev){width:auto;flex:1 1 0;height:38px;min-width:0}
- body[data-dock=live]:not(.big) .left>.player .ctl #bPlay{flex:0 0 36px;height:36px}
+ body[data-dock=live]:not(.big) .left>.player .ctl :is(#bNext,#bPrev){width:min(38px,calc(50% - 18px));flex:0 0 auto;height:auto;min-width:0}
+ body[data-dock=live]:not(.big) .left>.player .ctl #bPlay{flex:0 0 36px;width:36px;height:36px}
  body[data-dock=live]:not(.big):not(.lfull) .left{gap:5px;padding-right:5px}
  #v-list #plHead #bPlayAll{padding:0 6px}
 }
@@ -1774,7 +1774,7 @@ body{background-color:var(--shell96)}
 #app .left #player,body:not(.lfull) #app #lyrPanel{border-color:transparent;background:radial-gradient(ellipse at 0 100%,rgba(var(--tone),.08),transparent 82%),var(--panel96);box-shadow:var(--rise96);border-radius:20px}
 #app .left .stage{box-shadow:0 0 0 1px #0005,0 1px 0 2px #fff1,0 4px 10px #0004}
 #app .left .ctl #bPlay,#app #lfPlay,#app #v-list #bPlayAll,#app .btn.p,.modal .btn.p{background:linear-gradient(165deg,#ffffff40,transparent 50%,#0001),var(--a1);color:var(--inv);box-shadow:inset 0 2px 2px #ffffff85,inset 0 -2px 2px #0002,0 2px 0 color-mix(in srgb,var(--a1) 55%,black),0 5px 9px #0004,0 4px 22px rgba(var(--tone),.23)}
-#app #player .ctl .cb:not(.play){border-radius:50%;color:var(--soft)}
+#app #player .ctl .cb:not(.play){color:var(--soft)}
 #app #player .ctl .cb:is(.on,[aria-pressed=true]){color:var(--a1)}
 #app #player .ctl :is(#bPrev,#bNext){box-shadow:var(--edge96),0 3px 6px #0002;background:var(--key96);color:var(--strong)}
 #app #lyrPanel #pTabs{background:linear-gradient(180deg,var(--card),transparent)}
@@ -1789,7 +1789,7 @@ body{background-color:var(--shell96)}
  #app #tabs button[aria-current=page] svg{filter:drop-shadow(0 0 5px rgba(var(--tone),.48))}
  #app .view,#app #v-home{padding:3px 7px 24px}
  #app #v-home .history83{column-gap:14px}
- #app #player .ctl{border-radius:32px;padding:5px 4px 7px;background:var(--deep96);box-shadow:var(--press96)}
+ #app #player .ctl{border-radius:999px;padding:5px 4px 7px;background:var(--deep96);box-shadow:var(--press96)}
  #app #v-home .album83{position:relative;isolation:isolate}
  #app #v-home .album83 .cvr{transform:rotate(-4deg);box-shadow:0 1px 2px #0007,2px 2px 0 var(--base96),3px 3px 0 var(--line2),6px 6px 8px #0003}
  #app #v-home .album83 button:first-child{gap:16px}
@@ -2063,6 +2063,9 @@ body.lfull #app #lyrPanel{background:radial-gradient(ellipse at 75% 0,rgba(var(-
  body[data-dock=live]:not(.big) #app #player .seekrow #seek{min-width:0}
  body[data-dock=live]:not(.big) #app #player .seekrow .tm{font-size:clamp(10px,3vw,12px)}
  body[data-dock=live]:not(.big) #app #player .ctl{justify-content:space-evenly}
+ /* 작은 화면에서도 터치 영역을 유지하고 버튼 사이에 여백을 둔다. */
+ body[data-dock=live]:not(.big) #app #player .ctl :is(#bPrev,#bNext){position:relative;isolation:isolate;box-shadow:none;background:none}
+ body[data-dock=live]:not(.big) #app #player .ctl :is(#bPrev,#bNext)::before{content:"";position:absolute;inset:3px;border-radius:50%;z-index:-1;pointer-events:none;background:var(--key96);box-shadow:var(--edge96),0 3px 6px #0002}
  body[data-dock=rest]:not(.big) #app #player .tx{padding-inline:2px}
  body[data-dock=rest]:not(.big) #app #foldTime{margin-inline:2px}
  body[data-dock=rest]:not(.big) #app .left #player .ctl{justify-content:space-between}
@@ -2289,7 +2292,7 @@ body.lfull #app #lyrPanel{background:radial-gradient(ellipse at 75% 0,rgba(var(-
 </div></div>
 <!-- ===== 설정 ===== -->
 <div class="mask" id="mSet"><div class="modal">
-  <h2>설정 <small class="version">MyTune 9.7.0</small></h2>
+  <h2>설정 <small class="version">MyTune 9.7.1</small></h2>
 <details class="pref" id="setKey"><summary><svg class="i83" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" stroke="currentColor" fill="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8Z"/></svg>YouTube 연결<small id="sumKey"></small></summary><div class="prefBody">  <p>유튜브 검색에는 본인 구글 계정의 <b>YouTube Data API 키</b>가 필요합니다. 한 번 저장하면 이 기기에 계속 유지됩니다.</p>
   <div class="fld">
     <label>YouTube Data API 키</label>
