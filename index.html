@@ -8,9 +8,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MyTune">
-<meta name="application-name" content="MyTune"><meta name="mytune-version" content="10.0.0">
+<meta name="application-name" content="MyTune"><meta name="mytune-version" content="10.0.1">
 <title>MyTune · 나만의 음악 플레이어</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@350..750&amp;display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" media="print" onload="this.media='all'">
 <link rel="manifest" href="manifest.json?v=930">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=930">
@@ -72,7 +73,7 @@ try{
 html,body{height:100%}
 body{
   margin:0;color:var(--text);font-size:calc(14px*var(--fs));line-height:1.45;overflow:hidden;
-  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+  font-family:"Inter","Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
   background:
     radial-gradient(900px 600px at 12% -8%,rgba(var(--tone),.07),transparent 60%),
     radial-gradient(800px 600px at 88% 4%,rgba(94,129,255,.05),transparent 60%),
@@ -294,13 +295,13 @@ body.ios .cv{flex:0 0 auto}
 #lyPaste textarea{min-height:130px;font-size:calc(14px*var(--fs))}
 .pnote .btn{margin-top:9px;color:var(--strong);border-color:var(--line2)}
 .pnote{text-align:center;font-size:calc(12px*var(--fs));color:var(--muted);padding:2px 0 14px}
-.ln{position:relative;z-index:1;display:grid;padding:10px 10%;font-size:calc(18.5px*var(--fs));font-weight:300;letter-spacing:-.02em;line-height:1.4;color:var(--strong);opacity:.50;text-align:center;cursor:pointer;transition:opacity var(--lt,1.4s) var(--le,ease),transform var(--lt,1.4s) var(--le,ease)!important;word-break:keep-all;overflow-wrap:anywhere}
+.ln{position:relative;z-index:1;display:grid;padding:10px 10%;font-size:calc(18.5px*var(--fs));font-weight:350;letter-spacing:-.01em;line-height:1.45;color:var(--strong);opacity:.50;text-align:center;cursor:pointer;transition:opacity var(--lt,1.4s) var(--le,ease),transform var(--lt,1.4s) var(--le,ease)!important;word-break:keep-all;overflow-wrap:anywhere}
 @media (hover:hover){.ln:hover{opacity:.8}}
 .ln.cur{opacity:1;transform:scale(1.15)}
 /* 굵기는 짧게 교차하고 크기와 밝기는 이동에 맞춰 변한다. */
 .ln>span,.ln::after{grid-area:1/1;transition:opacity var(--ink-time,.13s) ease-in!important}
 .ln:not(.cur)>span,.ln.cur::after{transition:opacity var(--ink-time,.16s) ease-out!important}
-.ln::after{content:attr(data-x);font-weight:800;opacity:0}
+.ln::after{content:attr(data-x);font-weight:600;opacity:0}
 .ln.cur>span{opacity:0}
 .ln.cur::after{opacity:1}
 #lyrBand{position:absolute;left:-10px;right:-10px;top:0;height:0;opacity:0;transition:opacity .8s ease!important;pointer-events:none}
@@ -1676,16 +1677,21 @@ body.big #lyrSync.editing{grid-template-columns:52px 38px 38px minmax(0,1fr) 38p
  body.big #lyrSync{padding:4px;grid-template-columns:66px minmax(0,1fr) 36px 36px}
  body.big #lyrSync.editing{grid-template-columns:42px 35px 35px minmax(0,1fr) 35px 35px}
 }
-#lyrPanel.singing94 #lyrBand i{background:linear-gradient(90deg,transparent,rgba(var(--tone),.23) 28%,rgba(var(--tone),.23) 72%,transparent)}
+
 #lyrPanel.singing94 .ln:not(.cur){opacity:.44}
 #lyrPanel.singing94 .ln.cur+.ln,#lyrPanel.singing94 .ln.next94{opacity:.72}
 
-#lyrPanel.singing94 .ln>span,#lyrPanel.singing94 .ln::after{font-weight:800;transition:none!important}
+#lyrPanel.singing94 .ln>span,#lyrPanel.singing94 .ln::after{font-weight:600;transition:none!important}
 #lyrPanel.singing94 .ln.cur>span{opacity:1;color:var(--strong)}
-#lyrPanel.singing94 .ln.cur::after{opacity:1;clip-path:var(--progress94,inset(0 100% 0 0));color:var(--a1);text-shadow:none;pointer-events:none}
-#lyrPanel.singing94 .ln.cur:not([data-x="♪"])>span{opacity:.74}
+#lyrPanel.singing94{--sung:#54ffe0;--waiting:#eef1ff}
+:root[data-scheme=light] #lyrPanel.singing94{--sung:#4823c9;--waiting:#30364a}
+#lyrPanel.singing94 .ln.cur{isolation:isolate}
+#lyrPanel.singing94 .ln.cur::after{position:relative;z-index:2;opacity:1;-webkit-clip-path:var(--progress94,inset(0 100% 0 0));clip-path:var(--progress94,inset(0 100% 0 0));color:var(--sung);-webkit-text-fill-color:currentColor;text-shadow:0 0 8px color-mix(in srgb,var(--sung) 20%,transparent);pointer-events:none}
+#lyrPanel.singing94 #lyrBand i{background:linear-gradient(90deg,transparent,#081529cb 12% 88%,transparent)}
+:root[data-scheme=light] #lyrPanel.singing94 #lyrBand i{background:linear-gradient(90deg,transparent,#f8f9ffdb 12% 88%,transparent)}
+#lyrPanel.singing94 .ln.cur:not([data-x="♪"])>span{opacity:.64;color:var(--waiting);text-shadow:none}
 #lyrPanel.singing94 .ln.cur[data-x="♪"]>span{color:var(--a1)}
-#lyrPanel.singing94 .ln:not(.cur)>span{font-weight:300}
+#lyrPanel.singing94 .ln:not(.cur)>span{font-weight:350}
 @media(hover:hover){#lyrPanel.singing94 .ln:not(.cur):hover{opacity:1}}
 @media(prefers-reduced-motion:reduce){#lyrPanel.singing94 .ln.cur{transform:none}}
 #lyrPanel #tune941,#lyrPanel #wideTune941{display:none;align-items:center;justify-content:center;white-space:nowrap;font-size:12px;font-weight:650;color:var(--strong);background:var(--card2);border:1px solid var(--line2);padding:0 8px;border-radius:11px;min-height:36px;flex:none}
@@ -2010,7 +2016,7 @@ body.lfull #app #lyrPanel{background:radial-gradient(ellipse at 75% 0,rgba(var(-
 :root[data-scheme=light] #app #plMark96{color:var(--a1)}
 :root[data-scheme=light] body:not(.lfull) #app .left #lyrBg{filter:blur(8px) brightness(1.18)}
 :root[data-scheme=light] .mask.on{background:rgba(30,28,45,.32)}
-:root[data-scheme=light] #lyrPanel.singing94 #lyrBand i{background:linear-gradient(90deg,transparent,rgba(var(--tone),.14) 28%,rgba(var(--tone),.14) 72%,transparent)}
+
 :root[data-scheme=dark] #app #tabs button:is(.on,.active83){background:linear-gradient(115deg,rgba(var(--tone),.15),rgba(var(--tone),.05))}
 #app #tabs button[aria-current=page] svg{filter:none}
 #app #tabs .railTitle83{font-size:clamp(13px,calc(13.5px * var(--fs)),16px);letter-spacing:-.015em;font-weight:700;color:var(--soft);display:flex;align-items:center;gap:12px;padding:10px 11px 8px;line-height:1.5;white-space:nowrap}
@@ -2123,10 +2129,10 @@ body.lfull #app #lyrPanel{background:radial-gradient(ellipse at 75% 0,rgba(var(-
 #segTheme button:has(~.palhead10):not(.on) i:before{box-shadow:inset 0 0 0 1px #0002;width:14px;height:14px}
 #mSet #segTheme .on i:before{border-color:var(--dot97)}
 #mSet #segTheme [data-t=graphite].on i:before{border-color:white}
-#app,#mSet{font-family:-apple-system,BlinkMacSystemFont,"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-kerning:normal;letter-spacing:-.018em}
-#app #tabs button,#app #mNav button,#app #quick .chip,#app #plChips .chip,#app #v-home .jump83 button,#app .view .row .t1,#app #v-home .songText b,#app #v-home .album83 b{font-weight:510;letter-spacing:-.022em}
-#app #v-home .hsec h3,#app .view .row.on .t1,#app #player #pTitle,#app #v-search #shead,#app #tabs [aria-current]{font-weight:630;letter-spacing:-.03em}
-#app .row .t2,#app .row .du,#app #pArtist,#app .tm,#app #v-home .songText small{font-weight:410;letter-spacing:-.012em}
+#app,#mSet{font-family:"Inter","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-kerning:normal;letter-spacing:-.018em}
+#app #tabs button,#app #mNav button,#app #quick .chip,#app #plChips .chip,#app #v-home .jump83 button,#app .view .row .t1,#app #v-home .songText b,#app #v-home .album83 b{font-weight:450;letter-spacing:-.012em}
+#app #v-home .hsec h3,#app .view .row.on .t1,#app #player #pTitle,#app #v-search #shead,#app #tabs [aria-current]{font-weight:600;letter-spacing:-.018em}
+#app .row .t2,#app .row .du,#app #pArtist,#app .tm,#app #v-home .songText small{font-weight:400;letter-spacing:-.006em}
 #app #v-home #hmTop .story83 h2{font-weight:630;letter-spacing:-.05em;line-height:1.16}
 #app #player,#app #lyrPanel,#app #tabs,#app #v-home .jump83,#app #mNav{border-radius:18px}
 #app #player{background:var(--shine10),linear-gradient(162deg,color-mix(in srgb,var(--face96) 65%,var(--shell10)),var(--shell10));box-shadow:var(--rise96)}
@@ -2353,6 +2359,12 @@ body.lfull #app #lyrPanel{background:radial-gradient(ellipse at 75% 0,rgba(var(-
  #kinds10 button{font-size:11.5px;padding:8px 6px}
 }
 
+#app .view .row .t1{line-height:1.39}
+#app #v-home #hmTop .story83 h2{letter-spacing:-.035em}
+#app #v-list #plHead #plInfo{font-weight:600;letter-spacing:-.025em}
+#app #tabs button,#app #mNav button,#app .view .btn,#app #player #pArtist{letter-spacing:-.008em}
+#app #player #pTitle{letter-spacing:-.017em}
+#app #lyrPanel :is(.kara94,#tune941,#bSync){font-weight:550}
 </style>
 </head>
 <body data-dock="off">
@@ -2559,7 +2571,7 @@ body.lfull #app #lyrPanel{background:radial-gradient(ellipse at 75% 0,rgba(var(-
 </div></div>
 <!-- ===== 설정 ===== -->
 <div class="mask" id="mSet"><div class="modal">
-  <h2>설정 <small class="version">MyTune 10.0.0</small></h2>
+  <h2>설정 <small class="version">MyTune 10.0.1</small></h2>
 <details class="pref" id="setKey"><summary><svg class="i83" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" stroke="currentColor" fill="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8Z"/></svg>YouTube 연결<small id="sumKey"></small></summary><div class="prefBody">  <p>유튜브 검색에는 본인 구글 계정의 <b>YouTube Data API 키</b>가 필요합니다. 한 번 저장하면 이 기기에 계속 유지됩니다.</p>
   <div class="fld">
     <label>YouTube Data API 키</label>
@@ -3207,7 +3219,7 @@ function bindMobile(){
   const resumeFx=()=>{eqSet();refreshLabels97();fitMarq($('#offTx'));};
   reduceFx.addEventListener?.('change',resumeFx);
   if(window.ResizeObserver)new ResizeObserver(refreshLabels97).observe($('.pinfo .tx'));
-  document.fonts?.ready.then(refreshLabels97);
+  document.fonts?.ready.then(refreshLabels97);document.fonts?.addEventListener?.('loadingdone',refreshLabels97);
   let homeResize=0;
   window.addEventListener('resize',()=>{
     if(sgOn()){if(document.activeElement===$('#q'))sgShow();else sgHide();}
@@ -5711,7 +5723,7 @@ const sing94=(()=>{
   function bind(){
     bindFill();
     for(const btn of nodes())btn.onclick=()=>$('#swSing94').click();
-    const recalc=()=>{if(S.opt.karaoke94&&L.syn.length&&!tp){shape=null;L.h=0;lyrNow();}};
+    const recalc=()=>{if(L.syn.length&&!tp){shape=null;L.h=0;lyrNow();}};
     if(window.ResizeObserver)new ResizeObserver(recalc).observe($('#lyrScroll'));
     document.fonts?.addEventListener?.('loadingdone',recalc);
     document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;}else resume();});
@@ -5859,8 +5871,9 @@ const sing94=(()=>{
     const range=document.createRange(),node=el.firstChild;
     const record=r=>{
       let group=lines.at(-1);
-      if(!group||Math.abs(group.y-r.top)>2){
-        group={y:r.top,left:r.left,right:r.right};lines.push(group);
+      // Use vertical overlap so Latin and Hangul with different ascents share a row.
+      if(!group||Math.min(group.bottom,r.bottom)-Math.max(group.y,r.top)<Math.min(group.height,r.height)*.45){
+        group={y:r.top,bottom:r.bottom,height:r.height,left:r.left,right:r.right};lines.push(group);
       }
       group.left=Math.min(group.left,r.left);group.right=Math.max(group.right,r.right);
     };
@@ -5914,7 +5927,7 @@ const sing94=(()=>{
     if(!line?.x||!row||+row.dataset.i!==i){
       shape=null;
     }else{
-      if(shape?.row!==row)shape=measure(row,line,next);
+      if(shape?.row!==row||!shape.width)shape=measure(row,line,next);
       const value=clip(shape,c);
       if(value!==shape.paint){row.style.setProperty('--progress94',value);shape.paint=value;}
     }
@@ -5937,8 +5950,8 @@ const sing94=(()=>{
     if(seeking||ms-previous<(reduceFx.matches?100:32)){start();return;}
     previous=ms;
     let t;
-    try{if(player.getPlayerState()!==1)return;t=player.getCurrentTime()+lyrOff();}catch(_){return;}
-    if(!Number.isFinite(t))return;
+    try{if(player.getPlayerState()!==1){start();return;}t=player.getCurrentTime()+lyrOff();}catch(_){start();return;}
+    if(!Number.isFinite(t)){start();return;}
     const i=line91(L.syn,t);
     if(i===L.idx)draw(t,i);else syncLyr(t-lyrOff());
   }
