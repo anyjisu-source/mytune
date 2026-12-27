@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MyTune">
-<meta name="application-name" content="MyTune"><meta name="mytune-version" content="9.4.2">
+<meta name="application-name" content="MyTune"><meta name="mytune-version" content="9.4.3">
 <title>MyTune · 나만의 음악 플레이어</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" media="print" onload="this.media='all'">
@@ -1691,7 +1691,7 @@ body.big #lyrSync.editing{grid-template-columns:52px 38px 38px minmax(0,1fr) 38p
  body.big #lyrSync{padding:4px;grid-template-columns:66px minmax(0,1fr) 36px 36px}
  body.big #lyrSync.editing{grid-template-columns:42px 35px 35px minmax(0,1fr) 35px 35px}
 }
-#lyrPanel.singing94 #lyrBand i{background:linear-gradient(90deg,transparent,rgba(var(--tone),.12) 28%,rgba(var(--tone),.12) 72%,transparent)}
+#lyrPanel.singing94 #lyrBand i{background:linear-gradient(90deg,transparent,rgba(var(--tone),.23) 28%,rgba(var(--tone),.23) 72%,transparent)}
 #lyrPanel.singing94 .ln:not(.cur){opacity:.44}
 #lyrPanel.singing94 .ln.cur+.ln,#lyrPanel.singing94 .ln.next94{opacity:.72}
 
@@ -1733,7 +1733,7 @@ body.lfull #lyrPanel.singing94:has(#lyrSync.on) #wideTune941{display:flex;positi
  body.lfull #lyrPanel.singing94:has(#lyrSync.on) #wideTune941{left:324px;top:8px}
  body.lfull #lyrPanel #fill941{left:216px}
 }
-.flow942 #lyrBand{visibility:hidden}
+.flow942 #lyrBand{will-change:transform}
 #lyrPanel:not(.singing94) #lyrScroll.syn{background:radial-gradient(ellipse 68% 23% at center,rgba(var(--tone),.105),transparent)}
 </style>
 </head>
@@ -1938,7 +1938,7 @@ body.lfull #lyrPanel.singing94:has(#lyrSync.on) #wideTune941{display:flex;positi
 </div></div>
 <!-- ===== 설정 ===== -->
 <div class="mask" id="mSet"><div class="modal">
-  <h2>설정 <small class="version">MyTune 9.4.2</small></h2>
+  <h2>설정 <small class="version">MyTune 9.4.3</small></h2>
 <details class="pref" id="setKey"><summary>YouTube 연결<small id="sumKey"></small></summary><div class="prefBody">  <p>유튜브 검색에는 본인 구글 계정의 <b>YouTube Data API 키</b>가 필요합니다. 한 번 저장하면 이 기기에 계속 유지됩니다.</p>
   <div class="fld">
     <label>YouTube Data API 키</label>
@@ -5499,7 +5499,7 @@ function slide(el,from,to,ms,ease){
   el._an=null;el.style.transform=to?'translateY('+to+'px)':'';
   if(!reduceFx.matches&&ms&&Math.abs(from-to)>.5&&el.animate)el._an=el.animate([{transform:'translateY('+from+'px)'},{transform:'translateY('+to+'px)'}],{duration:ms,easing:ease,fill:'backwards'});
 }
-// 일반 가사: 가사 시간은 그대로 두고 앞뒤 줄의 실제 중심 사이를 연속 이동한다.
+// 두 모드 모두 가사 시간은 그대로 두고 앞뒤 줄의 실제 중심 사이를 연속 이동한다.
 const flow942=(()=>{
   let state=null,frame=0,last=0,stamp=0,clock=0;
   const smooth=x=>x*x*(3-2*x);
@@ -5516,7 +5516,7 @@ const flow942=(()=>{
   }
   function step(){
     frame=0;
-    if(!state||!eqPlay||document.hidden||seeking||S.opt.karaoke94||reduceFx.matches||tp||
+    if(!state||!eqPlay||document.hidden||seeking||reduceFx.matches||tp||
        !state.inn.isConnected||!state.box.offsetParent||L.vid!==loadedVid||L.us)return;
     let t,rate;
     try{
@@ -5545,9 +5545,11 @@ const flow942=(()=>{
     const right=exit?smooth(clamp((t-end+exit)/(2*exit))):0;
     const u=exit?smooth(clamp((t-start)/(end-start))):0;
     const y=mid-(mid-prev)*.87*left+(next-mid)*(.87*right+.13*u);
+    // 글자 이동량을 상쇄해 색띠 중심을 화면에 고정한다.
+    f.band.style.transform='translate3d(0,'+y.toFixed(3)+'px,0)';
     f.inn.style.transform='translate3d(0,'+(f.base-y).toFixed(3)+'px,0)';
   }
-  function follow(box,inn,ls,i,c,H){
+  function follow(box,inn,ls,i,c,H,band){
     const k=Math.max(0,i),lines=L.syn;
     const midAt=j=>ls[j].offsetTop+ls[j].offsetHeight/2;
     const mid=midAt(k),prev=k?midAt(k-1):mid,next=ls[k+1]?midAt(k+1):mid;
@@ -5556,7 +5558,7 @@ const flow942=(()=>{
     inn._an?.cancel();inn._an=null;
     inn.classList.add('flow942');
     box.scrollTop=mid-H/2;
-    state={box,inn,base:box.scrollTop+H/2,mid,next,prev,start:lines[k].t,end:lines[k+1]?.t??Infinity,enter:span(k),exit:span(k+1)};
+    state={box,inn,band,base:box.scrollTop+H/2,mid,next,prev,start:lines[k].t,end:lines[k+1]?.t??Infinity,enter:span(k),exit:span(k+1)};
     last=0;paint(c);run();
   }
   return {follow,stop,run};
@@ -5574,13 +5576,13 @@ function syncLyr(c){
   const H=box.clientHeight,re=L.h!==H;            // 화면 크기가 바뀌면 위치를 다시 맞춤
   if(i===L.idx&&!re&&(!L.us||Date.now()-L.us<=4000)){
     if(S.opt.karaoke94)sing94.draw(c,i);
-    else if(!L.us)flow942.run();
+    if(!L.us)flow942.run();
     return;
   }
   const inn=box.firstElementChild,band=$('#lyrBand'),ls=$$('.ln',inn),first=L.idx===-2||re;
   if(re){L.h=H;inn.style.paddingTop=inn.style.paddingBottom=Math.round(H/2)+'px';}
   const far=Math.abs(i-L.idx)>1;L.idx=i;
-  const flowing=!S.opt.karaoke94&&!reduceFx.matches&&Date.now()-L.us>4000;
+  const flowing=!reduceFx.matches&&Date.now()-L.us>4000;
   if(!flowing)flow942.stop();
   const run=inn._an?.playState==='running',ms=lyricMotion941(i,c,first,far);
   const ease=run?'cubic-bezier(.3,.45,.35,1)':S.opt.karaoke94?'cubic-bezier(.42,.02,.35,1)':'cubic-bezier(.27,.05,.25,1)';
@@ -5588,17 +5590,17 @@ function syncLyr(c){
   box.style.setProperty('--ink-time',Math.min(flowing?340:190,ms)+'ms');
   ls.forEach((e,k)=>{e.classList.toggle('cur',k===i);e.classList.toggle('next94',k===i+1);});
   if(S.opt.karaoke94)sing94.draw(c,i);
-  if(flowing){
-    L.us=0;
-    band.classList.remove('on');
-    flow942.follow(box,inn,ls,i,c,H);
-    return;
-  }
   const e=ls[Math.max(0,i)],mid=e.offsetTop+e.offsetHeight/2;
   // 띠
   const was=band.classList.contains('on');
   band.classList.toggle('on',i>=0);
   const pd=2*(parseFloat(getComputedStyle(e).paddingTop)||10),bh=Math.round((e.offsetHeight-pd)*1.2+pd),bi=band.firstElementChild;bi.style.height=bh+'px';bi.style.top=-bh/2+'px';
+  if(flowing){
+    L.us=0;
+    band._an?.cancel();band._an=null;
+    flow942.follow(box,inn,ls,i,c,H,band);
+    return;
+  }
   slide(band,was?shiftY(band):mid,mid,ms,ease);
   // 가사
   if(Date.now()-L.us<=4000)return;L.us=0;
