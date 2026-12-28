@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MyTune">
-<meta name="application-name" content="MyTune"><meta name="mytune-version" content="10.0.1">
+<meta name="application-name" content="MyTune"><meta name="mytune-version" content="10.1.0">
 <title>MyTune · 나만의 음악 플레이어</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@350..750&amp;display=swap" media="print" onload="this.media='all'">
@@ -2365,6 +2365,96 @@ body.lfull #app #lyrPanel{background:radial-gradient(ellipse at 75% 0,rgba(var(-
 #app #tabs button,#app #mNav button,#app .view .btn,#app #player #pArtist{letter-spacing:-.008em}
 #app #player #pTitle{letter-spacing:-.017em}
 #app #lyrPanel :is(.kara94,#tune941,#bSync){font-weight:550}
+#actions11{display:none}
+@media(max-width:999px){
+ #app #v-home.on{display:flex;flex-direction:column;overflow:hidden;padding-block:0 var(--sb);gap:7px}
+ #body11{flex:1;overflow:auto;min-height:0;scrollbar-width:none;padding:3px}
+ #app #v-home #body11 .hsec{margin:8px 0 12px}
+ #app #v-home #body11 h3{font-size:clamp(14px,4vw,17px);margin:0 0 8px;gap:4px}
+ #app #v-home #body11 h3 button{font-size:clamp(11px,3.1vw,14px);padding:0 2px;min-height:28px}
+ #app #v-home #body11 h3 span{gap:5px}
+ #app #v-home #body11 .tiles83{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0}
+ #app #v-home #body11 .tiles83 .album83{flex:0 0 calc((100% - 20px)/3);padding:0}
+ #app #v-home #body11 .album83 button[data-l]>span:last-child{padding:0;min-height:32px}
+ #app #v-home #body11 .album83 small{font-size:11px}
+ #app #v-home #body11 .album83 b{font-size:14px}
+ #app #v-home #body11 .album83 [data-direct]{display:none}
+ #app #v-home .jump83{flex:none;margin:0 2px 6px;padding:5px 0}
+ #app #v-home .jump83 button{min-height:45px;height:clamp(46px,7dvh,62px);gap:4px}
+ .chart11{background:var(--panel96);border-radius:16px;padding:7px 12px;box-shadow:var(--edge96)}
+ .chart11 h3,.hit11,.hit11 button:first-child{display:flex;align-items:center;justify-content:space-between}
+ .hit11{border-top:1px solid var(--line);height:clamp(47px,6.7dvh,58px)}
+ .hit11 button:first-child{flex:1;min-width:0;height:100%;text-align:left;gap:11px;justify-content:start}
+ .hit11 button:last-child{width:38px;height:42px;color:var(--muted);font-size:20px}
+ .hit11 i{color:var(--a1);width:18px;text-align:center;font-weight:600}
+ .hit11 img{width:38px;height:38px;border-radius:7px;object-fit:cover}
+ .hit11 span{min-width:0}
+ .hit11 b,.hit11 small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:450;font-size:14px}
+ .hit11 small,.load11,.chart11 p{font-size:12px;color:var(--muted);margin-top:3px}
+ .hit11.on b,.load11{color:var(--a1)}
+ .load11{width:100%;min-height:44px;background:rgba(var(--tone),.08);border-radius:10px}
+ .hit11:nth-of-type(n+5){display:none}
+}
+@media(max-width:999px) and (max-height:740px){.hit11:nth-of-type(n+4){display:none}}
+@media(max-width:999px) and (min-height:818px){.hit11:nth-of-type(5){display:flex}}
+@media(max-width:999px) and (min-height:521px){
+ body[data-page=home]:not([data-dock=off]) #hmTop{display:none}
+ body[data-page=home]:not([data-dock=off]):not(.big):not(.lfull) #app .body .left{order:0;margin:8px 2px 1px;padding:8px;gap:6px;flex:none;height:auto;position:relative;overflow:hidden;border-radius:19px;background:linear-gradient(95deg,#05101fd9,transparent),var(--scenes10) 70% top/auto 201%;box-shadow:inset 0 0 0 1px #ffffff42,0 5px 10px #0002;color:white}
+ body[data-page=home]:not([data-dock=off]):not(.big):not(.lfull) #app .left:before{display:none}
+ body[data-page=home]:not([data-dock=off]):not(.big):not(.lfull) .mask{bottom:0!important}
+ body[data-page=home]:not([data-dock=off]):not(.big):not(.lfull) .toast{bottom:85px!important}
+ body[data-page=home]:not([data-dock=off]):not(.big):not(.lfull) #app .left #player{background:none;border:0;box-shadow:none;color:white;padding:0;gap:0}
+ body[data-page=home]:not([data-dock=off]):not(.big):not(.lfull) #app .left #player :is(#pTitle,#pArtist,.an,.tm){color:white}
+ body[data-page=home]:not([data-dock=off]):not(.big):not(.lfull) #app .left #player #actions11{display:flex;align-items:center;gap:6px}
+ body[data-page=home]:not([data-dock=off]):not(.big):not(.lfull) #actions11 button{display:flex;align-items:center;justify-content:center;gap:4px;background:#18182a85;border:1px solid #fff4;border-radius:22px;font-size:12px;height:34px;padding:0 10px;color:white}
+ body[data-page=home]:not([data-dock=off]):not(.big):not(.lfull) #actions11 #expand11{width:34px;padding:0;border-radius:10px}
+ body[data-page=home][data-dock=rest]:not(.big):not(.lfull) #app .left #player{grid-template-columns:clamp(50px,16vw,84px) minmax(0,1fr) clamp(92px,26vw,126px);grid-template-rows:auto 40px 27px;column-gap:9px;padding:4px 6px 0}
+ body[data-page=home][data-dock=rest]:not(.big):not(.lfull) #app .left #player #pArt{grid-area:1/1;width:100%;height:auto;aspect-ratio:1}
+ body[data-page=home][data-dock=rest]:not(.big):not(.lfull) #app .left #player .tx{grid-area:1/2;align-self:center}
+ body[data-page=home][data-dock=rest]:not(.big):not(.lfull) #app .left #player #foldTime{display:none}
+ body[data-page=home][data-dock=rest]:not(.big):not(.lfull) #app .left #player #pArtist{display:block!important;font-size:13px;margin-top:4px}
+ body[data-page=home][data-dock=rest]:not(.big):not(.lfull) #app #pArtist :is(.on,.queueDot){display:none}
+ body[data-page=home][data-dock=rest]:not(.big):not(.lfull) #app .left #player #pArtist .an{width:100%;max-width:100%;text-align:left;display:block}
+ body[data-page=home][data-dock=rest]:not(.big):not(.lfull) #app .left #player #actions11{grid-area:2/1/3/3}
+ body[data-page=home][data-dock=rest]:not(.big):not(.lfull) #app .left #player .ctl{--dial:clamp(92px,26vw,126px);grid-area:1/3/3/4}
+ body[data-page=home][data-dock=rest]:not(.big):not(.lfull) #app .left #player .seekrow{display:flex!important;grid-area:3/1/4/4;align-items:center;width:100%}
+ body[data-page=home][data-dock=rest]:not(.big):not(.lfull) #app .left #player #seek{min-width:0;flex:1}
+ body[data-page=home][data-dock=rest]:not(.big):not(.lfull) #app .left #player .tm{font-size:12px}
+ body[data-page=home][data-dock=live]:not(.big):not(.lfull) #app .left #player{grid-template-rows:44px 22px 96px 38px}
+ body[data-page=home][data-dock=live]:not(.big):not(.lfull) #app .left #player .ctl{--dial:90px}
+ body[data-page=home][data-dock=live]:not(.big):not(.lfull) #app .left #player #actions11{grid-row:4;justify-content:center;gap:2px}
+ body[data-page=home][data-dock=live]:not(.big):not(.lfull) #app #actions11 button{padding:0 4px;font-size:11px}
+ body[data-page=home][data-dock=live]:not(.big):not(.lfull) #app #actions11 #q11 svg{display:none}
+ body[data-page=home][data-dock=live]:not(.big):not(.lfull) #app .left #stage{border-radius:11px}
+ body.big:not(.lfull) #app .body .left{gap:0;padding-bottom:calc(6px + var(--sb));display:flex;flex-direction:column}
+ body.big:not(.lfull) #app #player{display:contents}
+ body.big:not(.lfull) #app #head10{order:0;flex:none;margin-bottom:5px}
+ body.big:not(.lfull) #app #player .pinfo{order:1;flex:none;padding:8px 9px 3px;border-radius:20px 20px 0 0}
+ body.big:not(.lfull) #app #player #vslot{height:clamp(200px,min(56vw,31dvh),290px)}
+ body.big:not(.lfull) #app #lyrPanel{order:2;min-height:146px;flex:1 0 146px;border-radius:0;box-shadow:none;border:0}
+ body.big:not(.lfull) #app #player .seekrow{order:3;flex:none;padding:3px 10px}
+ body.big:not(.lfull) #app #player .ctl{order:4;flex:none;--dial:clamp(118px,calc(38dvh - 110px),174px);margin:0;padding:7px 0 13px;height:calc(var(--dial) + 20px);border-radius:0 0 20px 20px}
+ body.big:not(.lfull) #app #player :is(.pinfo,.seekrow,.ctl),body.big:not(.lfull) #app #lyrPanel{background:var(--shell10);box-shadow:inset 1px 0 var(--line2),inset -1px 0 var(--line2)}
+ body.big:not(.lfull) #app #lyrPanel .ln{padding:7px 8%;font-size:clamp(15px,4.1vw,20px)}
+ body.big:not(.lfull) #app #lyrPanel #lyrBg{opacity:.12}
+ body.big:not(.lfull) #app #lyrPanel #lyrSync{background:none}
+}
+@media(max-width:343px) and (min-height:521px){
+ body[data-page=home][data-dock=live]:not(.big):not(.lfull) #app .body .left{margin-inline:-4px;padding-inline:4px;gap:2px}
+ body[data-page=home][data-dock=live]:not(.big):not(.lfull) #app .left #player .ctl{--dial:84px}
+ body[data-page=home][data-dock=live]:not(.big):not(.lfull) #app .left #player #actions11 #q11{font-size:0;gap:0;width:34px}
+ body[data-page=home][data-dock=live]:not(.big):not(.lfull) #app .left #player #actions11 #q11 svg{display:block}
+}
+@media(max-width:999px) and (max-height:520px){
+ body[data-page=home][data-dock=live]:not(.big):not(.lfull) #hmTop{display:none}
+}
+@media(max-width:999px) and (min-height:521px){
+ body.big:not(.lfull) #app #lyrPanel #lyrBand i{background:linear-gradient(90deg,transparent,rgba(var(--tone),.22) 32% 68%,transparent)}
+ body.big:not(.lfull) #app #lyrPanel.singing94{--sung:#86ffa7}
+ :root[data-scheme=light] body.big:not(.lfull) #app #lyrPanel.singing94{--sung:#4823c9}
+ body[data-page=home][data-dock=rest]:not(.big):not(.lfull) #app .left #player .tx:before{content:"";display:block;width:19px;height:14px;margin-bottom:3px;background:repeating-linear-gradient(90deg,var(--a1) 0 2px,transparent 2px 4px);clip-path:polygon(0 35%,18% 35%,18% 12%,35% 12%,35% 28%,41% 28%,41% 0,55% 0,55% 28%,70% 28%,70% 15%,82% 15%,82% 37%,100% 37%,100% 70%,82% 70%,82% 88%,70% 88%,70% 72%,55% 72%,55% 100%,41% 100%,41% 72%,35% 72%,35% 88%,18% 88%,18% 65%,0 65%)}
+}
+
 </style>
 </head>
 <body data-dock="off">
@@ -2404,6 +2494,7 @@ body.lfull #app #lyrPanel{background:radial-gradient(ellipse at 75% 0,rgba(var(-
       </div>
 
       <div class="card player" id="player">
+        <div id="actions11"><button id="q11"><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 5h19M2 11h9M2 17h8M15 12l6 4-6 4Z"/></svg> 재생 순서</button><button id="expand11" aria-label="재생기 펼치기"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 10V3h7M14 3h7v7M21 14v7h-7M10 21H3v-7"/></svg></button></div>
         <div class="pinfo">
           <div id="vslot"></div>
           <div class="art" id="pArt"></div>
@@ -2571,7 +2662,7 @@ body.lfull #app #lyrPanel{background:radial-gradient(ellipse at 75% 0,rgba(var(-
 </div></div>
 <!-- ===== 설정 ===== -->
 <div class="mask" id="mSet"><div class="modal">
-  <h2>설정 <small class="version">MyTune 10.0.1</small></h2>
+  <h2>설정 <small class="version">MyTune 10.1.0</small></h2>
 <details class="pref" id="setKey"><summary><svg class="i83" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" stroke="currentColor" fill="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8Z"/></svg>YouTube 연결<small id="sumKey"></small></summary><div class="prefBody">  <p>유튜브 검색에는 본인 구글 계정의 <b>YouTube Data API 키</b>가 필요합니다. 한 번 저장하면 이 기기에 계속 유지됩니다.</p>
   <div class="fld">
     <label>YouTube Data API 키</label>
@@ -3039,7 +3130,7 @@ function refreshLabels97(){
     }
     const expanded=!MQ.matches&&body.classList.contains('big')&&!body.classList.contains('lfull');
     arrange($('#pTitle'),live||rest||expanded,false);
-    arrange($('#pArtist .an'),live||expanded);
+    arrange($('#pArtist .an'),live||expanded||rest);
     arrange($('#foldTime'),rest);
   });
 }
@@ -3099,6 +3190,7 @@ function availableBottom(){
 function markMobile(n){
   const section=n==='like'||n==='list'?'shelf':n;
   document.body.dataset.page=section;
+  refreshLabels97();
   $$('#mNav button[data-nav]').forEach(b=>{
     if(b.dataset.nav===(n==='like'&&S.curList==='__like'?'like':section))b.setAttribute('aria-current','page');
     else b.removeAttribute('aria-current');
@@ -3137,6 +3229,7 @@ function phoneSongs(key,title,items,id){
 function phoneHomeClick(e){
   const a=e.target.closest('[data-home],[data-song],[data-menu]');if(!a)return false;
   const k=a.dataset.home;
+  if(k==='recent11')openList('__recent');
   if(k==='favorites')openList('__like');
   if(k==='saved')openSet('Usage');
   if(k==='key')openSet('Key');
@@ -3198,6 +3291,8 @@ function bindMobile(){
   $('#pinReset').onclick=()=>{S.pins=[];pinSave();};
   $('#pinDone').onclick=()=>shut($('#mPins'));
   $('#shelfCreate').onclick=startList;
+  $('#q11').onclick=()=>$('#quickQ').click();
+  $('#expand11').onclick=()=>setBig(true);
   $('#quickLy').onclick=()=>setBig(true);
   $('#quickQ').onclick=()=>{$('#mQueue').classList.add('on');renderQueue();};
   $('#bSync').onclick=e=>{
@@ -5232,7 +5327,7 @@ function shelf83(){
   const pins=activePins(),all=S.lists.filter(l=>l.id!=='__like'||pins.includes(l.id));
   const ls=pins.map(id=>all.find(l=>l.id===id)).filter(Boolean).concat(all.filter(l=>!pins.includes(l.id)));
   const card=l=>'<div class="album83"><button data-l="'+esc(l.id)+'">'+sleeve10(l)+'<span><b>'+esc(l.name)+'</b><small>'+(pins.includes(l.id)?'고정 · ':'')+l.items.length+'곡</small></span></button>'+(l.items.some(x=>!x.bad)?'<button data-direct="'+esc(l.id)+'" aria-label="'+esc(l.name)+' 바로 재생">'+ico83('play')+'</button>':'')+'</div>';
-  const count=MQ.matches?3:2;
+  const count=3;
   const rail=!MQ.matches&&!listsExpanded&&ls.length>count;
   const more=ls.length>count?'<button data-home="allLists" aria-expanded="'+listsExpanded+'">'+(listsExpanded?'접기':'전체 '+ls.length+'개 보기')+'</button>':'';
   return '<section class="hsec shelf83"><h3>내 재생목록<span>'+more+(allPins().length?'<button data-home="pins">고정 편집</button>':'')+'<button data-home="new" aria-label="새 목록 만들기">'+ico83('plus')+'새 목록</button></span></h3><div class="tiles83'+(rail?' rail93':'')+'">'+(listsExpanded?ls:ls.slice(0,rail?8:count)).map(card).join('')+'</div></section>';
@@ -5241,18 +5336,59 @@ function welcome83(){
   const list=[['search','search','노래 찾기','제목과 가수, 초성으로 검색'],['new','list','재생목록 가져오기','YouTube 목록 주소 붙여넣기'],['look','sun','테마 바꾸기','색상과 글자 크기 설정']];
   return '<section class="hsec"><h3>시작하기</h3><div class="start83">'+list.map(a=>'<button data-home="'+a[0]+'">'+ico83(a[1])+'<span><b>'+a[2]+'</b><small>'+a[3]+'</small></span>'+ico83('right')+'</button>').join('')+'</div></section>';
 }
+// Mobile home. No chart request on navigation, repaint or playback.
+let busy11=false;
+function chart11(){
+  const today=S.daily11?.d===dayKey()&&Array.isArray(S.daily11.rows);
+  const songs=today?pageRows91(S.daily11.rows.filter(x=>x&&okVid(x.vid)&&typeof x.title==='string'),''):S.chart?.top?[]:chartRows();
+  if(!songs.length)return '<section class="hsec chart11"><h3>오늘의 인기곡</h3>'+(today?'<p>검색 필터에 맞는 인기곡이 없어요.</p>':'<button class="load11" data-pop11="get" '+(busy11?'disabled':'')+'>'+(busy11?'불러오는 중…':'한국 인기곡 불러오기 · 검색 0회 · 상세 조회 1회')+'</button>')+'</section>';
+  hmS.day11={items:songs,id:null};
+  return '<section class="hsec chart11"><h3>'+(today||!S.chart.top?'오늘의 인기곡':'이번 주 한국 인기곡')+'<button data-pop11="all">모두 보기 〉</button></h3>'+songs.slice(0,5).map((it,i)=>
+    '<div class="hit11" data-v="'+esc(it.vid)+'"><button data-song="day11" data-i="'+i+'"><i>'+(i+1)+'</i><img loading="lazy" alt="" src="'+esc(thumb(it.vid))+'"><span><b>'+esc(shortTitle(it))+'</b><small>'+esc(artistOf(it))+'</small></span></button><button aria-label="재생목록에 담기" data-pop11="'+i+'">＋</button></div>').join('')+'</section>';
+}
+async function load11(){
+  if(busy11||needKey())return;
+  busy11=true;renderHome();
+  try{
+    const j=await ytApi('videos',{part:'snippet,contentDetails,status',hl:'ko',chart:'mostPopular',videoCategoryId:'10',regionCode:'KR',maxResults:'50'});
+    S.daily11={d:dayKey(),rows:(j.items||[]).map(v=>toRow(v,'')).filter(x=>x.ok)};
+    save();
+  }catch(e){toast(e.message||'인기곡을 불러오지 못했어요.');}
+  finally{busy11=false;renderHome();}
+}
+
 function renderHome(){
   if(!homeOn())return;
   const v=$('#v-home'),keep={},y=v.scrollTop,shelfX=$('.rail93',v)?.scrollLeft||0;$$('.strip',v).forEach(e=>{keep[e.dataset.h]=e.scrollLeft;});hmS={};
   const first=!hasListData()&&!nowItem();
   const links=[['daily','wave','오늘 추천'],['artists','list','가수별'],['local','search','내 곡 찾기'],['report','popular','월간 기록']];
+  if(!MQ.matches)links[2]=['recent11','clock','최근 재생'];
   const bar='<div class="jump83" role="group" aria-label="음악 바로가기">'+links.map(a=>'<button data-home="'+a[0]+'">'+ico83(a[1])+a[2]+'</button>').join('')+'</div>';
+  if(!MQ.matches){
+    const old=$('#body11')?.scrollTop||0;
+    v.innerHTML='<div id="body11"><div id="hmTop">'+hero83()+'</div>'+(first?welcome83():'')+shelf83()+chart11()+'</div>'+bar;
+    $('#body11').scrollTop=old;
+    if(shelfX&&$('.rail93',v))$('.rail93',v).scrollLeft=shelfX;
+    return;
+  }
   const history=phoneSongs('rec','최근 들은 곡',S.recent.items,'__recent')+phoneSongs('top','많이 들은 곡',topList().items,'__top');
   v.innerHTML='<div id="hmTop">'+hero83()+'</div>'+(first?welcome83():bar)+(!first||S.lists.length>2?shelf83():'')+'<div class="history83">'+history+'</div>'+hmStat()+hmStrip('chart',S.chart?.top?'이번 주 한국 인기곡':'지금 뜨는 음악',chartRows(),'',(x,i)=>x.rk||i+1);
   $$('.strip',v).forEach(e=>{e.scrollLeft=keep[e.dataset.h]||0;});v.scrollTop=y;if(shelfX&&$('.rail93',v))$('.rail93',v).scrollLeft=shelfX;
 }
 
 function hmClick(e){
+  const b=e.target.closest('[data-pop11]');
+  if(b){
+    const action=b.dataset.pop11,items=hmS.day11?.items||[];
+    if(action==='get')load11();
+    else if(action==='all'&&items.length){
+      mode83(false);sgHide();$('#q').value='';pick=null;lyrQ=[];$('#sres').classList.remove('picking');
+      srch={q:'',tok:'',busy:false,seq:srch.seq+1,head:'오늘의 인기곡',chart:true};lastRows=items.slice();
+      goTab('search');renderQuick();renderSearch();$('#v-search').scrollTop=0;
+    }
+    else if(items[+action])openPick(items[+action]);
+    return;
+  }
   const d=e.target.closest('[data-direct]');
   if(d){const l=S.lists.find(t=>t.id===d.dataset.direct);if(!l)return;
     const a=l.items.filter(x=>!x.bad);if(a.length)playItem(a[0],0,a,l.id);return;}
