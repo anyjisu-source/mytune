@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MyTune">
-<meta name="application-name" content="MyTune"><meta name="mytune-version" content="10.2.1">
+<meta name="application-name" content="MyTune"><meta name="mytune-version" content="10.2.2">
 <title>MyTune · 나만의 음악 플레이어</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@350..750&amp;display=swap" media="print" onload="this.media='all'">
@@ -2498,7 +2498,7 @@ body.lfull #app #lyrPanel{background:radial-gradient(ellipse at 75% 0,rgba(var(-
 
 #deck12,#tools12{display:none}
 @media(min-width:1000px){
- #app{--space12:clamp(10px,1.35vw,26px);--gap12:clamp(8px,1.4vh,17px);grid-template-columns:minmax(0,1fr) clamp(364px,34vw,652px);grid-template-rows:clamp(60px,7.7vh,82px) minmax(0,1fr);padding:0 var(--space12) var(--gap12);gap:0 var(--space12)}
+ #app{--space12:clamp(10px,1.35vw,26px);--gap12:clamp(8px,1.4vh,17px);grid-template-columns:minmax(0,1fr) var(--deck83);grid-template-rows:clamp(60px,7.7vh,82px) minmax(0,1fr);padding:0 var(--space12) var(--gap12);gap:0 var(--space12)}
  #app .hd{grid-area:1/1/2/3;gap:var(--space12)}
  #app .hd #bHome{width:auto;padding:0;font-size:clamp(20px,1.65vw,29px)}
  #app .hd #mNav{display:flex;gap:4px;align-items:center;flex:none}
@@ -2514,7 +2514,7 @@ body.lfull #app #lyrPanel{background:radial-gradient(ellipse at 75% 0,rgba(var(-
  #tools12 button:last-child{margin-left:auto;color:var(--a1)}
  #app #v-home.on{display:flex;flex-direction:column;gap:var(--gap12);padding:2px 3px 3px}
  #app #v-home.on>*{margin:0;flex:none}
- #app #v-home #hmTop .scene83{margin:0;min-height:0;height:clamp(140px,24vh,296px);padding:0 clamp(22px,2.4vw,52px);display:flex;align-items:center}
+ #app #v-home #hmTop .scene83{margin:0;min-height:0;height:clamp(140px,min(23vh,22vw),286px);padding:0 clamp(22px,2.4vw,52px);display:flex;align-items:center}
  #app #v-home #hmTop .story83{width:65%;display:flex;flex-direction:column;gap:clamp(5px,1vh,13px)}
  #app #v-home #hmTop .story83>*{margin:0}
  #app #v-home #hmTop .story83 h2{font-size:clamp(24px,min(2.4vw,4.2vh),48px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
@@ -2529,7 +2529,7 @@ body.lfull #app #lyrPanel{background:radial-gradient(ellipse at 75% 0,rgba(var(-
  #app #v-home .tiles83 .album83 button[data-l]>span:last-child{min-height:34px;padding-left:3px}
  #app #v-home .tiles83 .album83 b{font-size:clamp(14px,1.06vw,20px);line-height:1.3}
  #app #v-home .tiles83 .album83 small{margin:0;font-size:13px;line-height:1.3}
- #app #v-home .chart11{flex:1 0 auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:auto repeat(4,minmax(40px,1fr));background:var(--panel96);box-shadow:var(--edge96);padding:4px 16px 7px;border-radius:18px;column-gap:26px}
+ #app #v-home .chart11{flex:1 0 202px;min-height:202px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:auto repeat(var(--rows122,4),minmax(0,1fr));background:var(--panel96);box-shadow:var(--edge96);padding:4px 16px 7px;border-radius:18px;column-gap:26px}
  #app #v-home .chart11 h3{grid-area:1/1/2/3;margin:0}
  .chart11 .hit11{display:flex;align-items:center;border-top:1px solid var(--line);min-width:0}
  .hit11 button:first-child{display:flex;align-items:center;gap:clamp(8px,1vw,18px);flex:1;min-width:0;height:100%;text-align:left}
@@ -2537,7 +2537,7 @@ body.lfull #app #lyrPanel{background:radial-gradient(ellipse at 75% 0,rgba(var(-
  .hit11 button:hover,.hit11.on{background:rgba(var(--tone),.08);border-radius:8px}
  .hit11 i,.hit11.on b,.load11{color:var(--a1)}
  .hit11 i{font-size:18px;font-weight:650;width:26px;text-align:center}
- .hit11 img{width:clamp(32px,4.5vh,55px);aspect-ratio:1;object-fit:cover;border-radius:7px}
+ .hit11 img{width:clamp(32px,4.5vh,44px);aspect-ratio:1;object-fit:cover;border-radius:7px}
  .hit11 span{min-width:0}
  .hit11 b,.hit11 small{font-size:clamp(14px,1.02vw,19px);font-weight:500;display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
  .hit11 small{color:var(--muted);font-size:clamp(12px,.85vw,16px);font-weight:400}
@@ -2552,14 +2552,14 @@ body.lfull #app #lyrPanel{background:radial-gradient(ellipse at 75% 0,rgba(var(-
  #deck12 button{justify-self:end;height:33px;min-width:40px;border-radius:10px;display:grid;place-items:center;font-size:13px}
  body:not(.lfull) #app #player{display:contents}
  #app #player .pinfo{order:1;flex:none}
- #app #player #vslot{max-height:clamp(200px,29vh,360px)}
+ #app #player #vslot{height:clamp(200px,min(32vh,61cqw),394px);aspect-ratio:auto;max-height:none}
  #app .left #stage{border-radius:11px}
- body:not(.lfull) #app .left #lyrPanel{order:2;flex:1 0 154px;min-height:154px;background:none;border-radius:0;box-shadow:none;border:none;margin:4px -10px 0}
+ body:not(.lfull) #app .left #lyrPanel{order:2;flex:1 0 154px;min-height:154px;background:none;border-radius:0;box-shadow:none;border:none;margin:4px -8px 0}
  body:not(.lfull) #app #pTabs{display:none}
  #app #lyrPanel #lyrBg{opacity:.1}
  #app #lyrPanel #lyrSync{background:none}
  #app #player .seekrow{order:3;flex:none;margin:4px 0 9px}
- #app #player .ctl{order:4;flex:none;--dial:clamp(116px,20vh,230px);--aux:clamp(34px,2.9vw,54px);display:grid;grid-template-columns:1fr 1fr var(--dial) 1fr 1fr;grid-template-rows:var(--dial);margin:0}
+ #app #player .ctl{order:4;flex:none;--dial:clamp(116px,min(18vh,46cqw),224px);--aux:clamp(34px,10cqw,54px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) var(--dial) repeat(2,minmax(0,1fr));grid-template-rows:var(--dial);margin:0}
  #app #player .ctl #wheel10{grid-area:1/3}
  #app #player .ctl>#bShuffle{grid-area:1/2}
  #app #player .ctl>#bRepeat{grid-area:1/4}
@@ -2573,7 +2573,7 @@ body.lfull #app #lyrPanel{background:radial-gradient(ellipse at 75% 0,rgba(var(-
  #app #player .ctl{--dial:116px}
 }
 @media(min-width:1000px){
- :root{--deck83:clamp(364px,34vw,652px);--gap83:clamp(10px,1.35vw,26px)}
+ :root{--deck83:clamp(366px,36vw,696px);--gap83:clamp(10px,1.35vw,26px)}
  #app #player #wheel10{overflow:clip}
  #app #player .pinfo{grid-template-columns:minmax(0,1fr) 48px 30px 74px}
  #app #player .pinfo .side{flex-direction:row;align-items:center}
@@ -2582,12 +2582,12 @@ body.lfull #app #lyrPanel{background:radial-gradient(ellipse at 75% 0,rgba(var(-
  #app #player .pinfo #bOff svg{display:block}
  #app #player #pTitle{font-size:clamp(17px,1.28vw,24px)}
  #app #player #pArtist{font-size:clamp(13px,.9vw,17px)}
- #app #v-home .hit11 img{height:clamp(32px,4.5vh,55px)}
+ #app #v-home .hit11 img{height:clamp(32px,4.5vh,44px)}
  #app #v-home .hit11 img[src]{flex:none}
  #app #v-home #hmTop .story83 small{display:flex;align-items:center;gap:6px}
- #app #v-home .chart11:has(.hit11:nth-of-type(5)) .hit11:nth-of-type(n+5){border-left:1px solid var(--line);padding-left:12px}
+ #app #v-home .chart11 .hit11.second122{border-left:1px solid var(--line);padding-left:12px}
  #app #v-home .chart11{column-gap:12px}
- #app #v-home .chart11 .hit11:last-child{border-bottom:0}
+ #app #v-home .chart11 .hit11[hidden]{display:none}
  #app #v-home #hmTop .story83 button:first-child{background:#fff4e4;color:#211819}
  #app #v-home .shelf83 h3 span{display:flex;align-items:center;gap:12px}
  #app #v-home .chart11:not(:has(.hit11)) .load11{width:min(100%,470px);line-height:1.5}
@@ -2616,6 +2616,35 @@ body.lfull #app #lyrPanel{background:radial-gradient(ellipse at 75% 0,rgba(var(-
  #app #lyrPanel #lyrSync.on.editing #sing94{display:none}
  #app #lyrPanel #lyrSync.on.editing #offTx{display:block;flex:1}
  #app #v-home .hit11 img{background:var(--base96)}
+}
+
+@media(min-width:1000px){
+#mSet .modal{display:flex;flex-direction:column;max-height:min(92dvh,calc(100% - 4px));overflow:hidden;padding:0}
+#mSet .modal>h2{flex:none;margin:0;padding:16px 18px 13px;border-bottom:1px solid var(--line)}
+#prefs122{position:relative;min-height:0;overflow:auto;overscroll-behavior:contain;overflow-anchor:none;padding:0 16px 10px;scrollbar-width:thin;scroll-padding:7px}
+#mSet .modal>.mrow{position:static;flex:none;align-items:center;padding:10px 17px;margin:0;background:none}
+#mSet #prefs122 details{margin-block:8px}
+#mSet #prefs122 summary{min-height:50px}
+}
+@media(min-width:1000px){
+ body:not(.lfull) #app .body .left{container-type:inline-size;padding-inline:9px;padding-bottom:14px}
+ #app #player .ctl{width:100%;min-width:0;padding-inline:4px}
+ #app #player .ctl>.cb:is(#bLike,#bTimer,#bRepeat,#bShuffle){min-width:0;max-width:100%}
+ #app #player .pinfo{min-width:0;width:100%}
+ #app #v-home .chart11{padding-inline:12px}
+ #app #v-home .hit11 button:first-child{gap:clamp(6px,.75vw,15px)}
+ #app #v-home .hit11 i{width:22px;font-size:16px}
+ #app #v-home .hit11 button:last-child{width:34px}
+ #app #v-home .chart11 .hit11.second122{padding-left:8px}
+ #app #v-home .chart11{column-gap:8px}
+}
+@media(min-width:1000px) and (max-height:780px){
+ #app #player #vslot{height:clamp(200px,calc(55vh - 179px),249px)}
+ #app #player .ctl{--dial:clamp(108px,calc(33vh - 120px),136px)}
+}
+@media(min-width:1000px) and (max-height:675px){
+ body:not(.lfull) #app .body .left{padding-bottom:7px}
+ body:not(.lfull) #app .left #lyrPanel{min-height:138px;flex-basis:138px}
 }
 
 </style>
@@ -2827,7 +2856,7 @@ body.lfull #app #lyrPanel{background:radial-gradient(ellipse at 75% 0,rgba(var(-
 </div></div>
 <!-- ===== 설정 ===== -->
 <div class="mask" id="mSet"><div class="modal">
-  <h2>설정 <small class="version">MyTune 10.2.1</small></h2>
+  <h2>설정 <small class="version">MyTune 10.2.2</small></h2>
 <details class="pref" id="setKey"><summary><svg class="i83" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" stroke="currentColor" fill="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8Z"/></svg>YouTube 연결<small id="sumKey"></small></summary><div class="prefBody">  <p>유튜브 검색에는 본인 구글 계정의 <b>YouTube Data API 키</b>가 필요합니다. 한 번 저장하면 이 기기에 계속 유지됩니다.</p>
   <div class="fld">
     <label>YouTube Data API 키</label>
@@ -3222,6 +3251,21 @@ function setSide(on){
 let desktopUI;
 function relayout(){
   desktopUI=MQ.matches;
+  const prefs=$('#prefs122'),key=$('#setKey'),foot=$('#bSetClose').closest('.mrow');
+  if(desktopUI&&!prefs){
+    const wrap=document.createElement('div');wrap.id='prefs122';
+    wrap.addEventListener('click',e=>{
+      const summary=e.target.closest('summary');
+      if(!summary||!MQ.matches)return;
+      e.preventDefault();
+      const target=summary.parentElement,opening=!target.open;
+      for(const item of wrap.querySelectorAll('details'))item.open=opening&&item===target;
+      if(opening)positionPref122(target);
+      else wrap.scrollTop=0;
+    });
+    key.before(wrap);
+    while(wrap.nextSibling&&wrap.nextSibling!==foot)wrap.append(wrap.nextSibling);
+  }else if(!desktopUI&&prefs)prefs.replaceWith(...prefs.childNodes);
   const nav=$('#mNav');
   if(desktopUI)$('#bHome').after(nav);else $('.hd').before(nav);
   $('#tabLyr').style.display=MQ.matches?'none':'';setUp(false);sgHide();if(!MQ.matches)setSide(false);
@@ -3474,7 +3518,7 @@ function bindMobile(){
     const el=e.target;
     if(!el.matches('details[open]'))return;
     $$('#mSet details').forEach(d=>{if(d!==el)d.open=false;});
-    if($('#mSet').classList.contains('on'))requestAnimationFrame(()=>{if(el.open)$('#mSet .modal').scrollTop=Math.max(0,el.offsetTop-44);});
+    if(MQ.matches)positionPref122(el);else if($('#mSet').classList.contains('on'))requestAnimationFrame(()=>{if(el.open)$('#mSet .modal').scrollTop=Math.max(0,el.offsetTop-44);});
   },true);
   const resumeFx=()=>{eqSet();refreshLabels97();fitMarq($('#offTx'));};
   reduceFx.addEventListener?.('change',resumeFx);
@@ -5501,12 +5545,26 @@ function welcome83(){
 }
 // Mobile home. No chart request on navigation, repaint or playback.
 let busy11=false;
+let hitsObserver122;
+function fitHits122(box){
+  if(!MQ.matches||!box.clientHeight)return;
+  const hits=$$('.hit11',box),space=box.clientHeight-box.firstElementChild.offsetHeight-11;
+  if(!hits.length)return;
+  const n=Math.min(Math.ceil(hits.length/2),Math.max(4,Math.floor(space/54)));
+  if(box.dataset.rows===String(n))return;
+  box.dataset.rows=n;
+  box.style.setProperty('--rows122',n);
+  hits.forEach((el,i)=>{
+    el.hidden=i>=2*n;
+    el.classList.toggle('second122',i>=n);
+  });
+}
 function chart11(){
   const today=S.daily11?.d===dayKey()&&Array.isArray(S.daily11.rows);
   const songs=today?pageRows91(S.daily11.rows.filter(x=>x&&okVid(x.vid)&&typeof x.title==='string'),''):S.chart?.top?[]:chartRows();
   if(!songs.length)return '<section class="hsec chart11"><h3>오늘의 인기곡</h3>'+(today?'<p>검색 필터에 맞는 인기곡이 없어요.</p>':'<button class="load11" data-pop11="get" '+(busy11?'disabled':'')+'>'+(busy11?'불러오는 중…':'한국 인기곡 불러오기 · 검색 0회 · 상세 조회 1회')+'</button>')+'</section>';
   hmS.day11={items:songs,id:null};
-  return '<section class="hsec chart11"><h3>'+(today||!S.chart.top?'오늘의 인기곡':'이번 주 한국 인기곡')+'<button data-pop11="all">모두 보기 〉</button></h3>'+songs.slice(0,MQ.matches?8:4).map((it,i)=>
+  return '<section class="hsec chart11"><h3>'+(today||!S.chart.top?'오늘의 인기곡':'이번 주 한국 인기곡')+'<button data-pop11="all">모두 보기 〉</button></h3>'+songs.slice(0,MQ.matches?24:4).map((it,i)=>
     '<div class="hit11" data-v="'+esc(it.vid)+'"><button data-song="day11" data-i="'+i+'"><i>'+(i+1)+'</i><img loading="lazy" alt="" src="'+esc(thumb(it.vid))+'"><span><b>'+esc(shortTitle(it))+'</b><small>'+esc(artistOf(it))+'</small></span></button><button aria-label="재생목록에 담기" data-pop11="'+i+'">＋</button></div>').join('')+'</section>';
 }
 async function load11(){
@@ -5522,6 +5580,7 @@ async function load11(){
 
 function renderHome(){
   if(!homeOn())return;
+  hitsObserver122?.disconnect();
   const v=$('#v-home'),y=v.scrollTop,shelfX=$('.rail93',v)?.scrollLeft||0;hmS={};
   const first=!hasListData()&&!nowItem();
   const links=[['daily','wave','오늘 추천'],['artists','list','가수별'],['local','search','내 곡 찾기'],['report','popular','월간 기록']];
@@ -5535,6 +5594,13 @@ function renderHome(){
     return;
   }
   v.innerHTML='<div id="hmTop">'+banner12()+'</div>'+shelf83()+chart11()+bar;
+  const box=$('.chart11',v);
+  if(!MQ.matches)return;
+  if('ResizeObserver' in window){
+    hitsObserver122??=new ResizeObserver(events=>events.forEach(e=>fitHits122(e.target)));
+    hitsObserver122.observe(box);
+  }
+  fitHits122(box);
   v.scrollTop=y;
 }
 
@@ -6938,6 +7004,16 @@ function swShow(id){
   const e=$('#'+id),on=!!S.opt[SW[id]];e.classList.toggle('on',on);
   e.setAttribute('role','switch');e.tabIndex=0;e.setAttribute('aria-checked',on);e.setAttribute('aria-label',$('.lb',e.parentNode).textContent);
 }
+function positionPref122(el){
+  function align(){
+    const box=$('#prefs122');
+    if(!el?.open||!box?.clientHeight)return;
+    const offset=el.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop;
+    box.scrollTop=offset+el.offsetHeight+6<=box.clientHeight?0:Math.max(0,offset-6);
+  }
+  align();
+  requestAnimationFrame(align);
+}
 function openSet(area){
   Object.keys(SW).forEach(swShow);
   showSnaps();$('#rowAF').style.display=canAutoFile()?'':'none';
@@ -6949,8 +7025,13 @@ function openSet(area){
   $('#mSet').classList.add('on');prefSummary();
   const id=typeof area==='string'?area:(!S.apiKey?'Key':'');
   $$('#mSet details').forEach(d=>d.open=d.id==='set'+id);
-  $('#mSet .modal').scrollTop=0;
-  if(id&&id!=='Key')requestAnimationFrame(()=>$('#set'+id)?.scrollIntoView({block:'nearest'}));
+  if(MQ.matches){
+    $('#prefs122').scrollTop=0;
+    if(id)positionPref122($('#set'+id));
+  }else{
+    $('#mSet .modal').scrollTop=0;
+    if(id&&id!=='Key')requestAnimationFrame(()=>$('#set'+id)?.scrollIntoView({block:'nearest'}));
+  }
 }
 
 /* ---------------------- 이벤트 ---------------------- */
