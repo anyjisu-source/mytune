@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MyTune">
-<meta name="application-name" content="MyTune"><meta name="mytune-version" content="10.2.0">
+<meta name="application-name" content="MyTune"><meta name="mytune-version" content="10.2.1">
 <title>MyTune · 나만의 음악 플레이어</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@350..750&amp;display=swap" media="print" onload="this.media='all'">
@@ -1264,10 +1264,6 @@ body.lfull .toast{bottom:calc(236px + var(--sb))}
  #app #player .ctl{margin-top:4px}
  #app #player .ctl #bPlay{width:50px;height:50px}
  body[data-embedded]:not(.lfull) .mask{left:0;right:calc(max(0px,50vw - 1000px) + var(--gap83) + var(--deck83))}
- body[data-dock=off]:not([data-embedded]) #app .left{display:none}
- body[data-dock=off]:not([data-embedded]) #app .panel{grid-column:2/4}
- body[data-dock=off] #app #hmTop .scene83{min-height:clamp(280px,39vh,470px);padding:4vw}
- body[data-dock=off] #app .story83 h2{font-size:clamp(32px,3vw,59px)}
  body[data-dock=off] .start83 button{padding:clamp(22px,2.5vw,52px)}
 }
 @media(min-width:1500px){.tiles83{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -2831,7 +2827,7 @@ body.lfull #app #lyrPanel{background:radial-gradient(ellipse at 75% 0,rgba(var(-
 </div></div>
 <!-- ===== 설정 ===== -->
 <div class="mask" id="mSet"><div class="modal">
-  <h2>설정 <small class="version">MyTune 10.2.0</small></h2>
+  <h2>설정 <small class="version">MyTune 10.2.1</small></h2>
 <details class="pref" id="setKey"><summary><svg class="i83" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" stroke="currentColor" fill="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8Z"/></svg>YouTube 연결<small id="sumKey"></small></summary><div class="prefBody">  <p>유튜브 검색에는 본인 구글 계정의 <b>YouTube Data API 키</b>가 필요합니다. 한 번 저장하면 이 기기에 계속 유지됩니다.</p>
   <div class="fld">
     <label>YouTube Data API 키</label>
