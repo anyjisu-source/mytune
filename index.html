@@ -8,7 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MyTune">
-<meta name="application-name" content="MyTune"><meta name="mytune-version" content="10.1.0">
+<meta name="application-name" content="MyTune"><meta name="mytune-version" content="10.1.1">
 <title>MyTune · 나만의 음악 플레이어</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@350..750&amp;display=swap" media="print" onload="this.media='all'">
@@ -2393,10 +2393,55 @@ body.lfull #app #lyrPanel{background:radial-gradient(ellipse at 75% 0,rgba(var(-
  .hit11 small,.load11,.chart11 p{font-size:12px;color:var(--muted);margin-top:3px}
  .hit11.on b,.load11{color:var(--a1)}
  .load11{width:100%;min-height:44px;background:rgba(var(--tone),.08);border-radius:10px}
- .hit11:nth-of-type(n+5){display:none}
+ body[data-dock=live] #body11 .hit11:nth-of-type(n+4){display:none}
 }
-@media(max-width:999px) and (max-height:740px){.hit11:nth-of-type(n+4){display:none}}
-@media(max-width:999px) and (min-height:818px){.hit11:nth-of-type(5){display:flex}}
+@media(max-width:999px) and (min-height:521px){
+ #app #v-home.on{gap:4px}
+ #app #v-home #body11.fit111{display:flex;flex-direction:column;container-type:size;gap:clamp(4px,1.2dvh,12px);padding:3px 4px}
+ #app #v-home #body11.fit111 .hsec{margin:0;flex:none}
+ #app #v-home #body11.fit111 h3{margin:0 0 4px}
+ #app #v-home #body11.fit111 .chart11{display:flex;flex-direction:column;flex:1 0 auto;padding-block:4px;max-height:310px}
+ #app #v-home #body11.fit111 .chart11 h3{margin:0}
+ #body11.fit111 .hit11{height:auto;min-height:38px;flex:1 0 38px;max-height:68px}
+ #body11.fit111 .hit11 button:last-child{height:100%}
+ #body11.fit111 .hit11 img{width:clamp(30px,9cqh,42px);height:clamp(30px,9cqh,42px);object-fit:cover}
+ #body11.fit111 .hit11 small{margin-top:1px}
+ #app #v-home #body11.fit111 .album83 button[data-l]{gap:4px}
+ #app #v-home #body11.fit111 .album83 .sleeve10{max-width:clamp(45px,29cqh,188px)}
+ #app #v-home #body11.fit111 .album83 button[data-l]>span:last-child{min-height:0}
+ #app #v-home #body11.fit111 .album83 :is(b,small){line-height:1.2;margin:0}
+ @container (max-height:355px){
+   #app #v-home #body11.fit111 .album83 .sleeve10{max-width:clamp(48px,calc(100cqh - 218px),110px)}
+   #app #v-home #body11.fit111 .hit11 :is(b,small){line-height:1.15}
+ }
+ @container (max-height:297px){
+   #app #v-home #body11.fit111 .album83 small{display:none}
+   #app #v-home #body11.fit111 h3 button{min-height:24px}
+ }
+}
+@media(max-width:999px) and (min-height:521px) and (max-height:710px){
+ #app #v-home .jump83{margin-bottom:4px;padding-block:3px}
+ body[data-page=home]:not([data-dock=off]):not(.big):not(.lfull) #app .body .left.left{margin-block:4px 0;padding-block:5px}
+}
+@media(max-width:999px) and (min-height:521px) and (max-height:599px){
+ #app #v-home #body11.fit111{gap:4px}
+ #app #v-home #body11.fit111 h3 button{min-height:22px}
+ #app #v-home #body11.fit111 .tiles83 .album83 button[data-l]{flex-direction:row;align-items:center;gap:3px}
+ #app #v-home #body11.fit111 .tiles83 .album83 .sleeve10{width:44%;flex:none}
+ #app #v-home #body11.fit111 .album83 button[data-l]>span:last-child{min-width:0}
+ #app #v-home #body11.fit111 .album83 b{font-size:12px}
+ #app #v-home #body11.fit111 .album83 small{display:block;font-size:10px}
+ #app #v-home #body11.fit111 .hit11{min-height:34px;flex-basis:34px}
+ #app #v-home #body11.fit111 .hit11 :is(b,small){line-height:1.1}
+ #app #v-home #body11.fit111 .chart11{padding-block:2px}
+}
+@media(max-width:999px) and (min-height:780px){
+ #app #v-home #body11.fit111{gap:2.5dvh;padding-top:1.5dvh}
+ #app #v-home #body11.fit111 h3{margin-bottom:10px}
+ #app #v-home #body11.fit111 .chart11{max-height:354px;padding-block:8px}
+ #body11.fit111 .hit11{max-height:78px}
+ #body11.fit111 .hit11 img{width:48px;height:48px}
+}
 @media(max-width:999px) and (min-height:521px){
  body[data-page=home]:not([data-dock=off]) #hmTop{display:none}
  body[data-page=home]:not([data-dock=off]):not(.big):not(.lfull) #app .body .left{order:0;margin:8px 2px 1px;padding:8px;gap:6px;flex:none;height:auto;position:relative;overflow:hidden;border-radius:19px;background:linear-gradient(95deg,#05101fd9,transparent),var(--scenes10) 70% top/auto 201%;box-shadow:inset 0 0 0 1px #ffffff42,0 5px 10px #0002;color:white}
@@ -2662,7 +2707,7 @@ body.lfull #app #lyrPanel{background:radial-gradient(ellipse at 75% 0,rgba(var(-
 </div></div>
 <!-- ===== 설정 ===== -->
 <div class="mask" id="mSet"><div class="modal">
-  <h2>설정 <small class="version">MyTune 10.1.0</small></h2>
+  <h2>설정 <small class="version">MyTune 10.1.1</small></h2>
 <details class="pref" id="setKey"><summary><svg class="i83" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" stroke="currentColor" fill="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16l13-8Z"/></svg>YouTube 연결<small id="sumKey"></small></summary><div class="prefBody">  <p>유튜브 검색에는 본인 구글 계정의 <b>YouTube Data API 키</b>가 필요합니다. 한 번 저장하면 이 기기에 계속 유지됩니다.</p>
   <div class="fld">
     <label>YouTube Data API 키</label>
@@ -5343,7 +5388,7 @@ function chart11(){
   const songs=today?pageRows91(S.daily11.rows.filter(x=>x&&okVid(x.vid)&&typeof x.title==='string'),''):S.chart?.top?[]:chartRows();
   if(!songs.length)return '<section class="hsec chart11"><h3>오늘의 인기곡</h3>'+(today?'<p>검색 필터에 맞는 인기곡이 없어요.</p>':'<button class="load11" data-pop11="get" '+(busy11?'disabled':'')+'>'+(busy11?'불러오는 중…':'한국 인기곡 불러오기 · 검색 0회 · 상세 조회 1회')+'</button>')+'</section>';
   hmS.day11={items:songs,id:null};
-  return '<section class="hsec chart11"><h3>'+(today||!S.chart.top?'오늘의 인기곡':'이번 주 한국 인기곡')+'<button data-pop11="all">모두 보기 〉</button></h3>'+songs.slice(0,5).map((it,i)=>
+  return '<section class="hsec chart11"><h3>'+(today||!S.chart.top?'오늘의 인기곡':'이번 주 한국 인기곡')+'<button data-pop11="all">모두 보기 〉</button></h3>'+songs.slice(0,4).map((it,i)=>
     '<div class="hit11" data-v="'+esc(it.vid)+'"><button data-song="day11" data-i="'+i+'"><i>'+(i+1)+'</i><img loading="lazy" alt="" src="'+esc(thumb(it.vid))+'"><span><b>'+esc(shortTitle(it))+'</b><small>'+esc(artistOf(it))+'</small></span></button><button aria-label="재생목록에 담기" data-pop11="'+i+'">＋</button></div>').join('')+'</section>';
 }
 async function load11(){
@@ -5366,7 +5411,7 @@ function renderHome(){
   const bar='<div class="jump83" role="group" aria-label="음악 바로가기">'+links.map(a=>'<button data-home="'+a[0]+'">'+ico83(a[1])+a[2]+'</button>').join('')+'</div>';
   if(!MQ.matches){
     const old=$('#body11')?.scrollTop||0;
-    v.innerHTML='<div id="body11"><div id="hmTop">'+hero83()+'</div>'+(first?welcome83():'')+shelf83()+chart11()+'</div>'+bar;
+    v.innerHTML='<div id="body11" class="'+(!first&&!listsExpanded&&nowItem()?'fit111':'')+'"><div id="hmTop">'+hero83()+'</div>'+(first?welcome83():'')+shelf83()+chart11()+'</div>'+bar;
     $('#body11').scrollTop=old;
     if(shelfX&&$('.rail93',v))$('.rail93',v).scrollLeft=shelfX;
     return;
